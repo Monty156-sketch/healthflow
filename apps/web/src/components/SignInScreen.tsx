@@ -111,7 +111,7 @@ const COPY: Record<Audience, { title: string; line: string; body: string; tag: s
   platform: {
     title: "Platform sign-in",
     line: "HealthFlow platform console.",
-    body: "For PS Tech administrators. Facility data is reached only through a logged support session.",
+    body: "For Prima Stack Solutions administrators. Facility data is reached only through a logged support session.",
     tag: "Platform console",
   },
 };
@@ -274,6 +274,7 @@ export function SignInScreen({ audience }: { audience: Audience }) {
         <div className="max-w-md">
           <p className="text-2xl leading-snug font-semibold sm:text-3xl">{copy.line}</p>
           <p className="mt-3 hidden leading-relaxed text-[var(--muted)] sm:block">{copy.body}</p>
+          <p className="mt-6 text-sm text-[var(--muted)]">A product of Prima Stack Solutions</p>
         </div>
       </div>
       <div className="flex items-start justify-center px-4 py-10 lg:items-center">
