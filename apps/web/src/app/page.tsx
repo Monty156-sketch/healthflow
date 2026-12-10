@@ -60,22 +60,22 @@ const FAQ = [
   { q: "Is staff medical information stored?", a: "No. Sick leave records the leave type and the dates. There is no field anywhere for a condition or a medical note." },
   { q: "Do we have to stop using paper?", a: "No. The system prints the same A4 roster, and most facilities run both for the first month." },
   { q: "What if the roster the system produces is wrong?", a: "Every assignment can be changed by hand, and the system explains why it made each one." },
-  { q: "Who is behind this?", a: "PS Tech, a Ghanaian software company in Wa." },
+  { q: "Who is behind this?", a: "Prima Stack Solutions, a Ghanaian software company in Wa. HealthFlow is a product of Prima Stack Solutions." },
 ];
 
 const LD = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "SoftwareApplication", name: "HealthFlow", applicationCategory: "BusinessApplication", operatingSystem: "Web", description: "Duty rostering and labour-law checks for health facilities in Ghana." },
-    { "@type": "Organization", name: "PS Tech", address: { "@type": "PostalAddress", addressLocality: "Wa", addressRegion: "Upper West Region", addressCountry: "GH" } },
+    { "@type": "Organization", name: "Prima Stack Solutions", address: { "@type": "PostalAddress", addressLocality: "Wa", addressRegion: "Upper West Region", addressCountry: "GH" } },
   ],
 };
 
 const JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", name: "PS Tech", url: SITE_URL, logo: `${SITE_URL}/logo.png`, address: { "@type": "PostalAddress", addressLocality: "Wa", addressRegion: "Upper West Region", addressCountry: "GH" }, telephone: "+233554571800" },
-    { "@type": "SoftwareApplication", name: SITE_NAME, url: SITE_URL, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: SITE_DESCRIPTION, inLanguage: "en-GH", publisher: { "@type": "Organization", name: "PS Tech" }, areaServed: { "@type": "Country", name: "Ghana" } },
+    { "@type": "Organization", name: "Prima Stack Solutions", url: SITE_URL, logo: `${SITE_URL}/logo.png`, address: { "@type": "PostalAddress", addressLocality: "Wa", addressRegion: "Upper West Region", addressCountry: "GH" }, telephone: "+233554571800" },
+    { "@type": "SoftwareApplication", name: SITE_NAME, url: SITE_URL, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: SITE_DESCRIPTION, inLanguage: "en-GH", publisher: { "@type": "Organization", name: "Prima Stack Solutions" }, areaServed: { "@type": "Country", name: "Ghana" } },
   ],
 }).replace(/</g, "\\u003c");
 
@@ -92,12 +92,6 @@ export default function LandingPage() {
           <Glow />
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-5 sm:py-24 lg:grid-cols-[5fr_6fr]">
             <div className="min-w-0">
-              <Rise>
-                <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--accent-soft)] px-3 py-1.5 text-sm">
-                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--gold)] shadow-[0_0_0_4px_rgba(217,172,60,0.25)]" />
-                  Piloting at Sombo Health Centre
-                </p>
-              </Rise>
               <Rise delay={0.08}>
                 <h1 id="hero" className="text-4xl leading-[1.05] font-semibold sm:text-6xl">
                   Fair duty rosters, built on <span className="shimmer-gold">your own rules.</span>
@@ -258,7 +252,7 @@ export default function LandingPage() {
         </section>
 
         <section id="pricing" aria-labelledby="pricing-h">
-          <div className={`${SECTION} grid gap-5 lg:grid-cols-2`}>
+          <div className={`${SECTION} max-w-4xl`}>
             <Reveal>
               <Card className="h-full">
                 <div className={`${CARD} p-8`}>
@@ -272,17 +266,6 @@ export default function LandingPage() {
                       See the plans
                     </Link>
                   </p>
-                </div>
-              </Card>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <Card className="h-full">
-                <div className={`${CARD} p-8`}>
-                  <p className={EYEBROW}>In use</p>
-                  <h2 id="used" className={H2}>
-                    Where it is being used
-                  </h2>
-                  <p className="mt-4 leading-relaxed">HealthFlow is currently being piloted at Sombo Health Centre in the Nadowli-Kaleo District, Upper West Region.</p>
                 </div>
               </Card>
             </Reveal>

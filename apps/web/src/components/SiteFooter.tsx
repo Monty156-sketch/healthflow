@@ -17,7 +17,7 @@ const LEGAL = [
   { href: "/security", label: "Security" },
 ];
 
-/** Under every page: what HealthFlow is, where to go, the legal pages, and how to reach PS Tech. */
+/** Under every page: what HealthFlow is, where to go, the legal pages, and how to reach Prima Stack Solutions. */
 export function SiteFooter() {
   return (
     <footer className="on-ink no-print mt-auto px-5 pt-10 pb-6">
@@ -26,6 +26,7 @@ export function SiteFooter() {
           <div className="col-span-2 lg:col-span-1">
             <p className="flex items-center gap-2 text-lg font-semibold text-[var(--foreground)]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo-sm.png" alt="" width={36} height={36} />HealthFlow</p>
             <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-[var(--muted)]">Fair duty rosters for every ward and every facility in Ghana.</p>
+            <p className="mt-2 text-sm font-medium text-[var(--foreground)]">A product of Prima Stack Solutions</p>
           </div>
           <nav aria-label="Product">
             <h2 className={H}>Product</h2>
@@ -53,7 +54,7 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
-        <p className="mt-8 border-t border-[var(--border)] pt-4 text-sm text-[var(--muted)]">© {new Date().getFullYear()} PS Tech. HealthFlow.</p>
+        <p className="mt-8 border-t border-[var(--border)] pt-4 text-sm text-[var(--muted)]">© {new Date().getFullYear()} Prima Stack Solutions. HealthFlow is a product of Prima Stack Solutions, Wa, Ghana.</p>
       </div>
     </footer>
   );

@@ -49,7 +49,7 @@ export default function PricingPage() {
       )}
       {(error || (data && data.plans.length === 0)) && (
         <p className="rounded-[var(--radius)] border border-[var(--border)] border-l-[3px] border-l-[var(--status-warning)] bg-[var(--surface)] p-4 leading-relaxed">
-          The plan prices for the pilot are being confirmed. Ask us for a figure for your facility and we will give it in writing, in cedis.
+          Plan prices are confirmed with each facility. Ask us for a figure for your facility and we will give it in writing, in cedis.
         </p>
       )}
       <PublicSection title="What is quoted separately">
