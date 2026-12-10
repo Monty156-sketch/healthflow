@@ -49,7 +49,7 @@ export default function DistrictProfilePage() {
         </dl>
       </Panel>
       <div className="mt-4">
-        <Notice>To change any of these details, call PS Tech on 055 457 1800 or 024 618 7422. The district view is read only.</Notice>
+        <Notice>To change any of these details, call Prima Stack Solutions on 055 457 1800 or 024 618 7422. The district view is read only.</Notice>
       </div>
     </>
   );

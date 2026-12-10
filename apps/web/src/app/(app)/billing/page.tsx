@@ -59,7 +59,7 @@ export default function FacilityBilling() {
     <>
       <PageHeader title="Billing" description="Your plan, when it renews, and your invoices." />
       {data.facilityStatus === "LAPSED" && <div className="mb-4"><Notice tone="warning">Access is paused until the bill below is paid. Paying online opens HealthFlow again for you and your staff within a minute.</Notice></div>}
-      {data.facilityStatus === "SUSPENDED" && <div className="mb-4"><Notice tone="warning">Your account is suspended. Rosters can still be read and exported. Contact PS Tech.</Notice></div>}
+      {data.facilityStatus === "SUSPENDED" && <div className="mb-4"><Notice tone="warning">Your account is suspended. Rosters can still be read and exported. Contact Prima Stack Solutions.</Notice></div>}
       {say && <div className="mb-4"><Notice tone={say.tone}>{say.text}</Notice></div>}
       <div className="space-y-6">
         <Panel title="Your plan">
@@ -78,7 +78,7 @@ export default function FacilityBilling() {
             {[
               { name: "Mobile money", text: "MTN MoMo, Telecel Cash and AirtelTigo Money. Approve the prompt on your phone.", live: data.payOnline, icon: <><rect x="7" y="2.5" width="10" height="19" rx="2" /><path d="M11 18.5h2" /></> },
               { name: "Card", text: "Visa and Mastercard, paid on Paystack's secure page. Your card details never reach HealthFlow.", live: data.payOnline, icon: <><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M2.5 10h19M6 15h4" /></> },
-              { name: "Bank transfer", text: data.bank ? "Pay into the PS Tech account below and quote the invoice number. We confirm it by hand, usually within a working day." : "Pay into the PS Tech account and quote the invoice number. Ask for the account details below.", live: true, icon: <><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" /></> },
+              { name: "Bank transfer", text: data.bank ? "Pay into the Prima Stack Solutions account below and quote the invoice number. We confirm it by hand, usually within a working day." : "Pay into the Prima Stack Solutions account and quote the invoice number. Ask for the account details below.", live: true, icon: <><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" /></> },
             ].map((m) => (
               <div key={m.name} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
                 <div className="flex items-start justify-between gap-2">
@@ -94,10 +94,10 @@ export default function FacilityBilling() {
             <div className="mt-4 rounded-[var(--radius)] bg-[var(--surface-2)] p-4 text-[15px]">
               <p className="mb-1 font-medium">Bank transfer details</p>
               {data.bank.map((l) => <p key={l} className="figures">{l}</p>)}
-              <p className="mt-2 text-sm text-[var(--muted)]">Use the invoice number as the payment reference, then send the receipt to {data.contact.email ?? "PS Tech"} so we can match it sooner.</p>
+              <p className="mt-2 text-sm text-[var(--muted)]">Use the invoice number as the payment reference, then send the receipt to {data.contact.email ?? "Prima Stack Solutions"} so we can match it sooner.</p>
             </div>
           ) : (
-            <p className="mt-4 text-sm text-[var(--muted)]">{data.contact.email ? <>Write to <a className="font-medium text-[var(--accent-text)] underline underline-offset-2" href={`mailto:${data.contact.email}?subject=Bank%20details%20for%20payment`}>{data.contact.email}</a> for the bank details.</> : "Contact PS Tech for the bank details."}{!data.payOnline && " Mobile money and card open as soon as online payment is switched on for HealthFlow."}</p>
+            <p className="mt-4 text-sm text-[var(--muted)]">{data.contact.email ? <>Write to <a className="font-medium text-[var(--accent-text)] underline underline-offset-2" href={`mailto:${data.contact.email}?subject=Bank%20details%20for%20payment`}>{data.contact.email}</a> for the bank details.</> : "Contact Prima Stack Solutions for the bank details."}{!data.payOnline && " Mobile money and card open as soon as online payment is switched on for HealthFlow."}</p>
           )}
         </Panel></div>
         {data.plans.length > 0 && (
@@ -115,7 +115,7 @@ export default function FacilityBilling() {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-sm text-[var(--muted)]">To change plan, write to {data.contact.email ?? "PS Tech"}. The change takes effect from your next billing period.</p>
+            <p className="mt-3 text-sm text-[var(--muted)]">To change plan, write to {data.contact.email ?? "Prima Stack Solutions"}. The change takes effect from your next billing period.</p>
           </Panel>
         )}
         <Panel title="Invoices and receipts" description="Download an invoice to show what is payable, and a receipt as proof once it is paid." actions={data.subscription && data.facilityStatus !== "SUSPENDED" ? <Button variant="secondary" onClick={raise}>Raise an invoice</Button> : undefined}>
@@ -141,7 +141,7 @@ export default function FacilityBilling() {
         </Panel>
         {data.payOnline && <p className="text-sm text-[var(--muted)]">Pay online by mobile money, card or bank, or transfer using the invoice details.</p>}
         <Panel title="Questions about billing">
-          <p className="text-[15px]">{data.contact.email ? `Write to ${data.contact.email}` : "Contact PS Tech"}{data.contact.phone ? ` or call ${data.contact.phone}` : ""}.</p>
+          <p className="text-[15px]">{data.contact.email ? `Write to ${data.contact.email}` : "Contact Prima Stack Solutions"}{data.contact.phone ? ` or call ${data.contact.phone}` : ""}.</p>
         </Panel>
       </div>
     </>

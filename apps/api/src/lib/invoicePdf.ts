@@ -1,5 +1,5 @@
 // An invoice as an A4 PDF: the facility's name, the number, the period, the
-// amount in cedis, PS Tech's bank details and the payment terms.
+// amount in cedis, Prima Stack Solutions' bank details and the payment terms.
 import PDFDocument from "pdfkit";
 import { plain } from "./rosterPdf.js";
 
@@ -27,7 +27,7 @@ const dmy = (d: Date | null) => (d ? `${String(d.getUTCDate()).padStart(2, "0")}
 /** Bank details come from the environment, never from code. Without them the invoice says to ask, rather than inventing any. */
 export function bankDetails(): string[] {
   const { BILLING_BANK_NAME: bank, BILLING_ACCOUNT_NAME: name, BILLING_ACCOUNT_NUMBER: no, BILLING_BRANCH: branch } = process.env;
-  if (!bank || !name || !no) return ["Bank details are given on request. Contact PS Tech before paying."];
+  if (!bank || !name || !no) return ["Bank details are given on request. Contact Prima Stack Solutions before paying."];
   return [`Bank: ${bank}${branch ? `, ${branch}` : ""}`, `Account name: ${name}`, `Account number: ${no}`];
 }
 
@@ -35,14 +35,14 @@ export const paymentTermsDays = () => Number(process.env.BILLING_TERMS_DAYS ?? 3
 
 export function invoicePdf(d: InvoiceDoc): Promise<Buffer> {
   return new Promise((resolve, reject) => {
-    const doc = new PDFDocument({ size: "A4", margin: M, info: { Title: `${d.receipt ? "Receipt" : "Invoice"} ${d.number}`, Author: "PS Tech" } });
+    const doc = new PDFDocument({ size: "A4", margin: M, info: { Title: `${d.receipt ? "Receipt" : "Invoice"} ${d.number}`, Author: "Prima Stack Solutions" } });
     const chunks: Buffer[] = [];
     doc.on("data", (c: Buffer) => chunks.push(c));
     doc.on("end", () => resolve(Buffer.concat(chunks)));
     doc.on("error", reject);
 
     doc.font("Helvetica-Bold").fontSize(20).fillColor("#000").text(d.receipt ? "Receipt" : "Invoice", M, M);
-    doc.font("Helvetica").fontSize(10).fillColor("#333").text("PS Tech, provider of HealthFlow", M, M + 26);
+    doc.font("Helvetica").fontSize(10).fillColor("#333").text("Prima Stack Solutions, provider of HealthFlow", M, M + 26);
     doc.font("Helvetica-Bold").fontSize(10).fillColor("#000").text(`Number: ${d.number}`, 360, M, { width: 185, align: "right" });
     doc.font("Helvetica").text(`Issued: ${dmy(d.issuedAt)}`, 360, M + 14, { width: 185, align: "right" });
     if (d.dueAt) doc.text(`Due: ${dmy(d.dueAt)}`, 360, M + 28, { width: 185, align: "right" });
@@ -73,7 +73,7 @@ export function invoicePdf(d: InvoiceDoc): Promise<Buffer> {
       doc.font("Helvetica").fontSize(10).fillColor("#000").text(`${ghs(d.totalGhs)} received from ${plain(d.facilityName)} on ${dmy(d.paidAt)} against invoice ${d.number}.`, M, y + 14, { width: 495 });
       doc.text(`Method: ${(d.paymentMethod ?? "other").replace(/_/g, " ").toLowerCase()}`, M, y + 44);
       if (d.paymentReference) doc.text(`Reference: ${plain(d.paymentReference)}`, M, y + 58);
-      doc.fontSize(9).fillColor("#555").text("All amounts are in Ghana cedis. This receipt is issued by PS Tech, Wa, Upper West Region.", M, y + 84);
+      doc.fontSize(9).fillColor("#555").text("All amounts are in Ghana cedis. This receipt is issued by Prima Stack Solutions, Wa, Upper West Region.", M, y + 84);
       doc.end();
       return;
     }

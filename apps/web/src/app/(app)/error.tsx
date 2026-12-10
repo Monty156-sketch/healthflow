@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { reportAutomatically } from "@/components/ReportProblem";
 import { Button, Notice } from "@/components/ui";
 
-/** Shown when a screen crashes while drawing. The error is reported for PS Tech to look at. */
+/** Shown when a screen crashes while drawing. The error is reported for Prima Stack Solutions to look at. */
 export default function ScreenError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const pathname = usePathname();
   useEffect(() => {

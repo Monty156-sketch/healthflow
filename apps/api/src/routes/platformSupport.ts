@@ -69,7 +69,7 @@ supportConsole.get("/support-sessions/:id/view/staff", async (req, res) => {
   const s = await openSession(String(req.params.id), me.email);
   if (!s) return res.status(403).json({ error: "no_session", message: "There is no open support session for this. Start one with a reason." });
   const staff = await prisma.staff.findMany({ where: { facilityId: s.facilityId }, orderBy: { fullName: "asc" }, select: { id: true, staffNo: true, fullName: true, status: true, cadre: { select: { name: true } }, department: { select: { name: true } } } });
-  await writeAuditLog({ facilityId: s.facilityId, actorEmail: me.email, action: "support_read", entityType: "Staff", summary: `PS Tech (support access): ${me.displayName} viewed the staff list (names, numbers, cadres and departments only).` });
+  await writeAuditLog({ facilityId: s.facilityId, actorEmail: me.email, action: "support_read", entityType: "Staff", summary: `Prima Stack Solutions (support access): ${me.displayName} viewed the staff list (names, numbers, cadres and departments only).` });
   res.json({ staff: staff.map((x) => ({ id: x.id, staffNo: x.staffNo, fullName: x.fullName, status: x.status, cadre: x.cadre?.name ?? null, department: x.department?.name ?? null })) });
 });
 
@@ -78,7 +78,7 @@ supportConsole.get("/support-sessions/:id/view/rosters", async (req, res) => {
   const s = await openSession(String(req.params.id), me.email);
   if (!s) return res.status(403).json({ error: "no_session", message: "There is no open support session for this. Start one with a reason." });
   const rosters = await prisma.roster.findMany({ where: { facilityId: s.facilityId }, orderBy: [{ year: "desc" }, { month: "desc" }], take: 12, select: { id: true, year: true, month: true, status: true, version: true, publishedAt: true, hasUnresolvedConflicts: true } });
-  await writeAuditLog({ facilityId: s.facilityId, actorEmail: me.email, action: "support_read", entityType: "Roster", summary: `PS Tech (support access): ${me.displayName} viewed the list of rosters.` });
+  await writeAuditLog({ facilityId: s.facilityId, actorEmail: me.email, action: "support_read", entityType: "Roster", summary: `Prima Stack Solutions (support access): ${me.displayName} viewed the list of rosters.` });
   res.json({ rosters });
 });
 
@@ -129,14 +129,14 @@ supportConsole.post("/users/:id/reset-mfa", (req, res) =>
   userAction(req, res, String(req.params.id), "user_mfa_reset", async (u) => {
     await prisma.userProfile.update({ where: { id: u.id }, data: { mfaEnabled: false, mfaSecretEncrypted: null, recoveryCodesHashed: [] } });
     // Anyone holding a session from before the reset has to sign in again.
-    await prisma.refreshToken.updateMany({ where: { userProfileId: u.id, revokedAt: null }, data: { revokedAt: new Date(), revokedReason: "two-step sign-in reset by PS Tech" } });
+    await prisma.refreshToken.updateMany({ where: { userProfileId: u.id, revokedAt: null }, data: { revokedAt: new Date(), revokedReason: "two-step sign-in reset by Prima Stack Solutions" } });
     return { summary: "reset two-step sign-in" };
   }));
 
 supportConsole.post("/users/:id/deactivate", (req, res) =>
   userAction(req, res, String(req.params.id), "user_deactivated", async (u) => {
     await prisma.userProfile.update({ where: { id: u.id }, data: { active: false } });
-    await prisma.refreshToken.updateMany({ where: { userProfileId: u.id, revokedAt: null }, data: { revokedAt: new Date(), revokedReason: "account deactivated by PS Tech" } });
+    await prisma.refreshToken.updateMany({ where: { userProfileId: u.id, revokedAt: null }, data: { revokedAt: new Date(), revokedReason: "account deactivated by Prima Stack Solutions" } });
     return { summary: "deactivated the account" };
   }));
 
@@ -277,7 +277,7 @@ supportConsole.post("/errors/:id/reply", async (req, res) => {
   let notified = false;
   if (r.reportedBy && r.facilityId) {
     const staff = await prisma.userProfile.findUnique({ where: { userEmail: r.reportedBy }, select: { staffId: true } });
-    await prisma.notification.create({ data: { facilityId: r.facilityId, recipientEmail: r.reportedBy, recipientStaffId: staff?.staffId ?? null, type: "problem_reply", title: "PS Tech replied to your report", body: input.message, severity: "INFO" } });
+    await prisma.notification.create({ data: { facilityId: r.facilityId, recipientEmail: r.reportedBy, recipientStaffId: staff?.staffId ?? null, type: "problem_reply", title: "Prima Stack Solutions replied to your report", body: input.message, severity: "INFO" } });
     notified = true;
   }
   const emailed = r.reportedBy ? await sendEmail({ to: r.reportedBy, subject: "Your problem report to HealthFlow", text: `${input.message}\n\nThis is a reply to the problem you reported.` }) : false;

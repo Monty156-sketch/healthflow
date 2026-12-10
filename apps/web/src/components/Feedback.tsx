@@ -2,7 +2,7 @@
 
 // Asking how HealthFlow is working for people. A short box appears now and then (the server decides
 // when, see /api/facility/feedback/prompt) and a "Give feedback" button is always in the menu.
-// Everything goes to PS Tech and is read in the platform console.
+// Everything goes to Prima Stack Solutions and is read in the platform console.
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { api, ApiError } from "@/lib/api";
@@ -78,7 +78,7 @@ function FeedbackDialog({ open, asked, onClose, onLater, onSent }: { open: boole
         <h2 id={titleId} className="text-lg font-semibold">
           How is HealthFlow working for you?
         </h2>
-        <p className="mt-1 text-[15px] text-[var(--muted)]">Your answer goes to PS Tech and helps us decide what to improve next. It takes under a minute.</p>
+        <p className="mt-1 text-[15px] text-[var(--muted)]">Your answer goes to Prima Stack Solutions and helps us decide what to improve next. It takes under a minute.</p>
 
         <fieldset className="mt-4">
           <legend className="text-[15px] font-medium">Your rating</legend>
@@ -177,7 +177,7 @@ export function GiveFeedback() {
       </Button>
       {sent && (
         <div className="mt-1">
-          <Notice tone="success">Thank you. PS Tech has your feedback.</Notice>
+          <Notice tone="success">Thank you. Prima Stack Solutions has your feedback.</Notice>
         </div>
       )}
       <FeedbackDialog

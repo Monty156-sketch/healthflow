@@ -15,7 +15,7 @@ interface Notices {
 
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
-/** What PS Tech puts in front of a facility's own users. A support session is a banner, never a small icon. */
+/** What Prima Stack Solutions puts in front of a facility's own users. A support session is a banner, never a small icon. */
 export function PlatformNotices() {
   const { data, reload, setData } = useResource<Notices>("/api/facility/notices");
   const [busy, setBusy] = useState(false);
@@ -33,7 +33,7 @@ export function PlatformNotices() {
     <div className="no-print">
       {data.support && (
         <div role="alert" className="border-b-2 border-[var(--status-warning)] bg-[var(--status-warning-soft)] px-4 py-3 text-[15px] font-medium">
-          PS Tech support is currently viewing this facility. Started {time(data.support.startedAt)}, reason: {data.support.reason}
+          Prima Stack Solutions support is currently viewing this facility. Started {time(data.support.startedAt)}, reason: {data.support.reason}
           <span className="font-normal"> ({data.support.accessLevel === "FULL" ? "full access" : "read only"}, ends {time(data.support.expiresAt)})</span>
         </div>
       )}

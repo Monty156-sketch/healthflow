@@ -52,7 +52,7 @@ export default function SupervisorsPage() {
         ))}
       </ol>
       <p className="mt-8 text-[15px] text-[var(--muted)]">
-        How approval works: a facility registers and PS Tech approves it. A district registers under its regional office, and that office approves it. A regional office registers and PS Tech approves it. Already registered?{" "}
+        How approval works: a facility registers and Prima Stack Solutions approves it. A district registers under its regional office, and that office approves it. A regional office registers and Prima Stack Solutions approves it. Already registered?{" "}
         <Link href="/district/login" className="text-[var(--accent-text)] underline underline-offset-4">Supervisor sign-in</Link>
         {" "}or{" "}
         <Link href="/login" className="text-[var(--accent-text)] underline underline-offset-4">facility sign-in</Link>.

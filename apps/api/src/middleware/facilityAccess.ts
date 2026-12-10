@@ -11,7 +11,7 @@
 //   out, and a role change applies at once.
 // - The facility is always the caller's own. No route takes a facility ID
 //   from the request, so there is nothing to tamper with. Platform admins get
-//   no facility data here: per the spec (Part 3, 7.5) PS Tech enters a
+//   no facility data here: per the spec (Part 3, 7.5) Prima Stack Solutions enters a
 //   facility only through a logged, time-limited support session (Wave 7).
 import type { NextFunction, Request, Response } from "express";
 import type { Role } from "@healthflow/db";
@@ -33,7 +33,7 @@ export interface FacilityCaller {
   staffId: string | null;
   /** A ward roster manager works on this department's rosters only. Null means the whole facility. */
   departmentId?: string | null;
-  /** Set when PS Tech support is acting inside this facility through an open support session. */
+  /** Set when Prima Stack Solutions support is acting inside this facility through an open support session. */
   supportSessionId?: string;
 }
 
@@ -49,7 +49,7 @@ declare global {
 /** Writes that stay open on a suspended facility: a person's own data rights, reading notifications, and paying an invoice. */
 /** What a facility waiting for approval, declined, or unpaid can still reach: its access status, its bills and its notices. */
 const LOCKED_OK = ["/api/facility/access", "/api/facility/billing", "/api/facility/notifications"];
-/** A suspended facility reaches nothing but its own status. Only PS Tech can reinstate it. */
+/** A suspended facility reaches nothing but its own status. Only Prima Stack Solutions can reinstate it. */
 const SUSPENDED_ONLY = ["/api/facility/access"];
 
 /** What full-access support may not do even inside a session: hand out access, touch personal-data rights, billing, or take a copy of everything. */
@@ -59,7 +59,7 @@ const SUPPORT_NEVER_READ = ["/api/facility/privacy/export", "/api/facility/me/da
 const SUPPORT_NEVER_PATTERNS = [/^\/api\/facility\/staff\/[^/]+\/(invite|reset-link)(\/|$)/];
 
 /**
- * PS Tech support acting inside a facility. The platform account sends the
+ * Prima Stack Solutions support acting inside a facility. The platform account sends the
  * id of its own open session; the facility is the session's, never the
  * request's. Read-only sessions can read. Full sessions can also change
  * things, each change is written to the facility's own audit log, and the
@@ -89,11 +89,11 @@ async function supportCaller(req: Request, res: Response, email: string, userId:
   if (write) {
     res.on("finish", () => {
       if (res.statusCode < 400) {
-        writeAuditLog({ facilityId: s.facilityId, actorEmail: email, action: "support_change", entityType: "SupportSession", entityId: s.id, summary: `PS Tech support (${email}) made a change during a full access session: ${req.method} ${url.replace("/api/facility", "") || "/"}.` }).catch(() => undefined);
+        writeAuditLog({ facilityId: s.facilityId, actorEmail: email, action: "support_change", entityType: "SupportSession", entityId: s.id, summary: `Prima Stack Solutions support (${email}) made a change during a full access session: ${req.method} ${url.replace("/api/facility", "") || "/"}.` }).catch(() => undefined);
       }
     });
   }
-  const caller: FacilityCaller = { userId, email, displayName: `PS Tech support (${email})`, role: "FACILITY_ADMIN", position: "FACILITY_ADMIN", facilityId: s.facilityId, staffId: null, supportSessionId: s.id };
+  const caller: FacilityCaller = { userId, email, displayName: `Prima Stack Solutions support (${email})`, role: "FACILITY_ADMIN", position: "FACILITY_ADMIN", facilityId: s.facilityId, staffId: null, supportSessionId: s.id };
   return caller;
 }
 
@@ -133,12 +133,12 @@ export async function requireFacilityUser(req: Request, res: Response, next: Nex
 
   const st = profile.facility?.status;
   if ((st === "PENDING" || st === "DECLINED" || st === "LAPSED") && !LOCKED_OK.some((p) => req.originalUrl.startsWith(p))) {
-    const m = { PENDING: ["pending_approval", "This facility is waiting for PS Tech to approve it. We will email you when it is open."], DECLINED: ["declined", "This registration was not approved. Call PS Tech on 055 457 1800."], LAPSED: ["payment_required", "Access is paused until the bill is paid."] }[st];
+    const m = { PENDING: ["pending_approval", "This facility is waiting for Prima Stack Solutions to approve it. We will email you when it is open."], DECLINED: ["declined", "This registration was not approved. Call Prima Stack Solutions on 055 457 1800."], LAPSED: ["payment_required", "Access is paused until the bill is paid."] }[st];
     return res.status(402).json({ error: m[0], message: m[1] });
   }
 
   if (st === "SUSPENDED" && !SUSPENDED_ONLY.some((p) => req.originalUrl.startsWith(p))) {
-    return res.status(402).json({ error: "suspended", message: "This facility's account is suspended. Contact PS Tech on 055 457 1800." });
+    return res.status(402).json({ error: "suspended", message: "This facility's account is suspended. Contact Prima Stack Solutions on 055 457 1800." });
   }
 
   req.caller = {

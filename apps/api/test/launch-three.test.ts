@@ -27,7 +27,7 @@ describe("support access inside a facility", () => {
     expect(made.status).toBe(201);
     await new Promise((r) => setTimeout(r, 200));
     const logged = await prisma.auditLog.findFirst({ where: { facilityId: facility.id, action: "support_change" } });
-    expect(logged?.summary).toMatch(/PS Tech support/);
+    expect(logged?.summary).toMatch(/Prima Stack Solutions support/);
   });
 
   it("read only can read and cannot change", async () => {

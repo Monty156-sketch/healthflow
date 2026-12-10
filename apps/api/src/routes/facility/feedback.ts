@@ -1,7 +1,7 @@
 // How HealthFlow is working for the people who use it. Everyone signed in is asked for a rating and
 // an optional comment: first a week after their account was made, then about once a month. "Not now"
 // asks again in a week. The button in the menu lets anyone send feedback at any time.
-// PS Tech reads all of it in the platform console.
+// Prima Stack Solutions reads all of it in the platform console.
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
@@ -22,7 +22,7 @@ const AFTER_LATER_DAYS = 7;
 export const FEEDBACK_CATEGORIES = ["GENERAL", "IDEA", "PROBLEM", "PRAISE"] as const;
 
 /** Words people use about HealthFlow itself, so "Roster Page" is not read as a name. */
-const APP_WORDS = ["HealthFlow", "PS Tech", "Roster", "Page", "Leave", "Request", "Duty", "Swap", "Cover", "Ledger", "Days Off", "Attendance", "Handover", "Notes", "Staff", "List", "Report", "Billing", "Dashboard", "Log In", "Sign In", "Password", "Reset", "Link", "Email", "Phone", "App", "Screen", "Button", "Menu"];
+const APP_WORDS = ["HealthFlow", "Prima Stack Solutions", "PS Tech", "Roster", "Page", "Leave", "Request", "Duty", "Swap", "Cover", "Ledger", "Days Off", "Attendance", "Handover", "Notes", "Staff", "List", "Report", "Billing", "Dashboard", "Log In", "Sign In", "Password", "Reset", "Link", "Email", "Phone", "App", "Screen", "Button", "Menu"];
 
 const limiter = rateLimit({
   windowMs: 60 * 60 * 1000,
@@ -33,7 +33,7 @@ const limiter = rateLimit({
   message: { error: "too_many_requests", message: "You have sent several already. Try again in an hour." },
 });
 
-/** True when this person should be asked now. PS Tech support working inside a facility is never asked. */
+/** True when this person should be asked now. Prima Stack Solutions support working inside a facility is never asked. */
 feedbackRouter.get("/prompt", async (req, res) => {
   const who = caller(req);
   if (who.supportSessionId) return res.json({ due: false });
@@ -64,7 +64,7 @@ feedbackRouter.post("/", limiter, async (req, res) => {
   if (who.supportSessionId) return res.status(403).json({ error: "forbidden", message: "Feedback is sent by the facility's own users." });
   const body = parseOr400(input, req.body, res);
   if (!body) return;
-  // Patient details must not reach PS Tech. Names the facility uses (wards, shifts, colleagues) are not mistaken for one.
+  // Patient details must not reach Prima Stack Solutions. Names the facility uses (wards, shifts, colleagues) are not mistaken for one.
   const { known, people } = await knownNames(who.facilityId);
   const check = patientCheck(body.message, [...known, ...APP_WORDS], people);
   if (check && !(check.canConfirm && body.confirmNoPatientDetails)) return res.status(400).json({ error: "invalid_input", fields: { message: check.problem }, canConfirm: check.canConfirm });

@@ -44,7 +44,7 @@ export async function grantedFor(districtId: string, scope: DistrictScope): Prom
 
 export const SCOPE_WORD: Record<DistrictScope, string> = { COVERAGE: "coverage", STAFFING: "staffing", ATTENDANCE: "attendance", COMPLIANCE: "compliance" };
 
-/** Facilities in this district that PS Tech has suspended. Their data is not shown to the district; only the fact, and the reason. */
+/** Facilities in this district that Prima Stack Solutions has suspended. Their data is not shown to the district; only the fact, and the reason. */
 export async function suspendedFor(districtId: string) {
   const rows = await prisma.facility.findMany({ where: { districtId: { in: await officesUnder(districtId) }, active: true, status: "SUSPENDED" }, select: { id: true, name: true, accessNote: true }, orderBy: { name: "asc" } });
   return rows.map((f) => ({ id: f.id, name: f.name, reason: f.accessNote }));

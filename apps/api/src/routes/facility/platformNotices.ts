@@ -1,4 +1,4 @@
-// What PS Tech puts in front of a facility: an open support session (as a
+// What Prima Stack Solutions puts in front of a facility: an open support session (as a
 // banner), announcements, and legal documents an administrator must
 // acknowledge. Also the facility's own history of support sessions.
 import { Router } from "express";
@@ -56,7 +56,7 @@ noticesRouter.post("/legal/acknowledge", allowRoles(...ADMIN_ROLES), async (req,
   res.json({ ok: true });
 });
 
-/** The facility's own record of every time PS Tech support has been inside, with the reason. */
+/** The facility's own record of every time Prima Stack Solutions support has been inside, with the reason. */
 noticesRouter.get("/support-history", allowRoles(...READ_ROLES), async (req, res) => {
   const who = caller(req);
   await closeExpiredSessions();

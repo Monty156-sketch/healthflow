@@ -1,6 +1,6 @@
 // Feature flags, read. A capability that has a flag is on for a facility when
 // the flag is on globally or lists that facility. A capability whose flag has
-// never been created is on, so nothing disappears until PS Tech creates the
+// never been created is on, so nothing disappears until Prima Stack Solutions creates the
 // flag to restrict it (for example to pilot it with one directorate).
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "./prisma.js";

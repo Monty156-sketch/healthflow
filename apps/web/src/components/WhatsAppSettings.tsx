@@ -85,7 +85,7 @@ export function WhatsAppSettings() {
   return (
     <Panel title="WhatsApp duty reminders" description="Each morning, a message to every person on duty that day who chose to receive it, naming their shift." actions={<StatusBadge tone={data.enabled ? "success" : "neutral"}>{data.enabled ? "On" : "Off"}</StatusBadge>}>
       {problem && <div className="mb-3"><Notice tone="block">{problem}</Notice></div>}
-      {!data.configured && <div className="mb-3"><Notice>WhatsApp is not set up yet. PS Tech turns it on once the business number and message template are approved.</Notice></div>}
+      {!data.configured && <div className="mb-3"><Notice>WhatsApp is not set up yet. Prima Stack Solutions turns it on once the business number and message template are approved.</Notice></div>}
       <dl className="mb-4 grid gap-3 text-[15px] sm:grid-cols-4">
         {([["Chose WhatsApp", data.optedIn], ["No usable number", data.withoutNumber], ["Sent, last 30 days", data.sent30], ["Failed, last 30 days", data.failed30]] as [string, number][]).map(([k, n]) => (
           <div key={k}><dt className="text-sm text-[var(--muted)]">{k}</dt><dd className="figures text-xl font-semibold">{n}</dd></div>

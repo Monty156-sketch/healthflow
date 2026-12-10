@@ -63,7 +63,7 @@ regionRouter.post("/districts/:id/approve", async (req, res) => {
   });
   const claimed = await claimFacilitiesFor(d);
   await writeAuditLog({ facilityId: null, actorEmail: res.locals.email, action: "district_approved_by_region", entityType: "District", entityId: d.id, summary: `${office.name} approved the district ${d.name}.${claimed ? ` ${claimed} waiting ${claimed === 1 ? "facility was" : "facilities were"} linked to it.` : ""}` });
-  if (d.contactEmail) void sendEmail({ to: d.contactEmail, subject: "Your HealthFlow district is approved", text: `Dear ${d.contactName ?? "officer"},\n\n${office.name} has approved ${d.name} on HealthFlow. Sign in at ${appUrl("/district/login")} with the email and password you registered with.\n\nPS Tech, Wa, Upper West Region, Ghana` });
+  if (d.contactEmail) void sendEmail({ to: d.contactEmail, subject: "Your HealthFlow district is approved", text: `Dear ${d.contactName ?? "officer"},\n\n${office.name} has approved ${d.name} on HealthFlow. Sign in at ${appUrl("/district/login")} with the email and password you registered with.\n\nPrima Stack Solutions, Wa, Upper West Region, Ghana` });
   res.json({ ok: true });
 });
 
@@ -79,6 +79,6 @@ regionRouter.post("/districts/:id/decline", async (req, res) => {
     await tx.userProfile.updateMany({ where: { role: "DISTRICT_OFFICER", scopeType: "DISTRICT", scopeId: d.id }, data: { active: false } });
   });
   await writeAuditLog({ facilityId: null, actorEmail: res.locals.email, action: "district_declined_by_region", entityType: "District", entityId: d.id, summary: `${office.name} declined the district ${d.name}${input.reason ? `. Reason: ${input.reason}` : ""}.` });
-  if (d.contactEmail) void sendEmail({ to: d.contactEmail, subject: "Your HealthFlow district registration", text: `Dear ${d.contactName ?? "officer"},\n\n${office.name} did not approve ${d.name} on HealthFlow${input.reason ? `. Reason: ${input.reason}` : ""}. Please contact them, or call PS Tech on 055 457 1800.\n\nPS Tech, Wa, Upper West Region, Ghana` });
+  if (d.contactEmail) void sendEmail({ to: d.contactEmail, subject: "Your HealthFlow district registration", text: `Dear ${d.contactName ?? "officer"},\n\n${office.name} did not approve ${d.name} on HealthFlow${input.reason ? `. Reason: ${input.reason}` : ""}. Please contact them, or call Prima Stack Solutions on 055 457 1800.\n\nPrima Stack Solutions, Wa, Upper West Region, Ghana` });
   res.json({ ok: true });
 });

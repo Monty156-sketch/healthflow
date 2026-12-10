@@ -102,7 +102,7 @@ export async function runAccessJob(now = new Date()) {
     const text = `The ${kind} for ${f.name} ends ${when} (${end.toISOString().slice(0, 10)}). Pay before then so nobody loses access.${inv ? ` The bill is ${inv.invoiceNumber}, GHS ${inv.totalGhs.toFixed(2)}.` : ""} If it is not paid by that day, the system closes for the whole facility until it is.`;
     await notifyDeciders(f.id, { type: "payment_due", title: `Payment due ${when}`, body: text, linkUrl: "/billing", severity: "ACTION" });
     const admins = await decidersAndAdmins(f.id);
-    await Promise.allSettled(admins.map((a) => sendEmail({ to: a.userEmail, subject: `HealthFlow payment due ${when}: ${f.name}`, text: `${text}\n\nPay or download the bill: ${appUrl("/billing")}\n\nPS Tech, 055 457 1800.` })));
+    await Promise.allSettled(admins.map((a) => sendEmail({ to: a.userEmail, subject: `HealthFlow payment due ${when}: ${f.name}`, text: `${text}\n\nPay or download the bill: ${appUrl("/billing")}\n\nPrima Stack Solutions, 055 457 1800.` })));
     reminded++;
   }
   return { lapsed, reminded };

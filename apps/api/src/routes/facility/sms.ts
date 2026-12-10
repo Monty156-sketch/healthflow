@@ -40,7 +40,7 @@ smsRouter.put("/", allowRoles(...ADMIN_ROLES), async (req, res) => {
   const input = parseOr400(z.object({ enabled: z.boolean() }), req.body, res);
   if (!input) return;
   if (input.enabled && !smsConfigured()) {
-    return res.status(409).json({ error: "not_configured", message: "Text messages are not set up on the server yet. Ask PS Tech to add the SMS key, then turn this on." });
+    return res.status(409).json({ error: "not_configured", message: "Text messages are not set up on the server yet. Ask Prima Stack Solutions to add the SMS key, then turn this on." });
   }
   await prisma.facility.update({ where: { id: who.facilityId }, data: { smsEnabled: input.enabled } });
   await writeAuditLog({

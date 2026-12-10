@@ -10,7 +10,7 @@ export const GHANA_REGIONS = ["Ahafo", "Ashanti", "Bono", "Bono East", "Central"
 
 const EMPTY = { agency: "", region: "", contactName: "", contactRole: "", contactEmail: "", contactPhone: "", officeAddress: "", password: "", confirm: "" };
 
-/** A regional office registers itself. PS Tech checks it before it goes live. */
+/** A regional office registers itself. Prima Stack Solutions checks it before it goes live. */
 export function RegionRegisterForm() {
   const [v, setV] = useState(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -47,7 +47,7 @@ export function RegionRegisterForm() {
     return (
       <Notice tone="success">
         <strong className="block">Your regional office is registered.</strong>
-        PS Tech checks each office before it goes live, usually within {hours} hours. We will email {v.contactEmail} when it is approved, and you can then sign in at{" "}
+        Prima Stack Solutions checks each office before it goes live, usually within {hours} hours. We will email {v.contactEmail} when it is approved, and you can then sign in at{" "}
         <Link href="/district/login" className="underline">the supervisor sign-in</Link>. Districts can choose your office once it is approved.
       </Notice>
     );

@@ -607,7 +607,7 @@ const CONSENT_LABEL: Record<string, string> = {
   PHOTOGRAPH: "a photograph on their record",
   CASE_STUDY: "being named in a case study",
   REFERENCE: "being contacted as a reference",
-  MARKETING: "appearing in PS Tech marketing",
+  MARKETING: "appearing in Prima Stack Solutions marketing",
 };
 
 staffRouter.get("/:id/consents", allowRoles(...ADMIN_ROLES), async (req, res) => {

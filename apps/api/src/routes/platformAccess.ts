@@ -57,7 +57,7 @@ accessConsole.post("/facilities/:id/approve", async (req, res) => {
   });
   await platformAudit(req, "facility_approved", `${liveUser(req).displayName} approved ${f.name}. The ${input.trialDays} day trial runs to ${isoDay(ends)}.`, { facilityId: f.id, entityType: "Facility", entityId: f.id });
   const a = await adminOf(f.id);
-  if (a) void sendEmail({ to: a.userEmail, subject: `${f.name} is approved on HealthFlow`, text: `Dear ${a.staff?.fullName ?? "administrator"},\n\n${f.name} is approved. Your ${input.trialDays} day trial starts today and runs to ${isoDay(ends)}. Sign in at ${appUrl("/login")}, then give your staff the access code from the Staff access page.\n\nPS Tech, Wa, Upper West Region, Ghana. 055 457 1800.` });
+  if (a) void sendEmail({ to: a.userEmail, subject: `${f.name} is approved on HealthFlow`, text: `Dear ${a.staff?.fullName ?? "administrator"},\n\n${f.name} is approved. Your ${input.trialDays} day trial starts today and runs to ${isoDay(ends)}. Sign in at ${appUrl("/login")}, then give your staff the access code from the Staff access page.\n\nPrima Stack Solutions, Wa, Upper West Region, Ghana. 055 457 1800.` });
   res.json({ ok: true, trialEndsAt: ends });
 });
 
@@ -70,7 +70,7 @@ accessConsole.post("/facilities/:id/decline", async (req, res) => {
   await prisma.facility.update({ where: { id: f.id }, data: { status: "DECLINED", accessNote: input.reason } });
   await platformAudit(req, "facility_declined", `${liveUser(req).displayName} declined the registration of ${f.name}: ${input.reason}.`, { facilityId: f.id, entityType: "Facility", entityId: f.id });
   const a = await adminOf(f.id);
-  if (a) void sendEmail({ to: a.userEmail, subject: `${f.name}: registration not approved`, text: `Dear ${a.staff?.fullName ?? "administrator"},\n\nWe could not approve the registration of ${f.name}. ${input.reason}\n\nIf this is a mistake, call PS Tech on 055 457 1800.` });
+  if (a) void sendEmail({ to: a.userEmail, subject: `${f.name}: registration not approved`, text: `Dear ${a.staff?.fullName ?? "administrator"},\n\nWe could not approve the registration of ${f.name}. ${input.reason}\n\nIf this is a mistake, call Prima Stack Solutions on 055 457 1800.` });
   res.json({ ok: true });
 });
 

@@ -54,7 +54,7 @@ export async function settleReference(reference: string): Promise<Settled> {
   const tx = await call<{ status: string; amount: number; currency: string; channel: string; reference: string }>(`/transaction/verify/${encodeURIComponent(reference)}`);
   if (tx.status !== "success") return { state: tx.status === "failed" || tx.status === "abandoned" ? "failed" : "pending", invoiceNumber: invoice.invoiceNumber };
   if (tx.currency !== "GHS" || tx.amount !== Math.round(invoice.totalGhs * 100)) {
-    await writeAuditLog({ facilityId: invoice.facilityId, action: "payment_mismatch", entityType: "Invoice", entityId: invoice.id, summary: `Paystack reported a payment for invoice ${invoice.invoiceNumber} that does not match the invoice (${tx.currency} ${(tx.amount / 100).toFixed(2)}, reference ${reference}). The invoice was left open for PS Tech to check.` });
+    await writeAuditLog({ facilityId: invoice.facilityId, action: "payment_mismatch", entityType: "Invoice", entityId: invoice.id, summary: `Paystack reported a payment for invoice ${invoice.invoiceNumber} that does not match the invoice (${tx.currency} ${(tx.amount / 100).toFixed(2)}, reference ${reference}). The invoice was left open for Prima Stack Solutions to check.` });
     return { state: "pending", invoiceNumber: invoice.invoiceNumber };
   }
   const done = await prisma.invoice.updateMany({ where: { id: invoice.id, status: { not: "PAID" } }, data: { status: "PAID", paidAt: new Date(), paymentMethod: METHOD[tx.channel] ?? "OTHER", paymentReference: reference } });

@@ -13,15 +13,15 @@ export default function ContactPage() {
     <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-5 py-8 sm:py-12">
       <h1 className="text-3xl font-semibold leading-tight">Contact</h1>
       <p className="mt-3 leading-relaxed">
-        HealthFlow is built and run by PS Tech in Wa, Upper West Region, Ghana. Write or call for help using HealthFlow or about your data. We reply within 48 hours, usually sooner. To start using HealthFlow, <Link href="/register" className={A}>register your facility</Link>.
+        HealthFlow is built and run by Prima Stack Solutions in Wa, Upper West Region, Ghana. Write or call for help using HealthFlow or about your data. We reply within 48 hours, usually sooner. To start using HealthFlow, <Link href="/register" className={A}>register your facility</Link>.
       </p>
 
       <dl className="mt-6 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]">
         <div className="grid gap-1 px-4 py-3 sm:grid-cols-[10rem_1fr]">
           <dt className="text-[var(--muted)]">Email</dt>
           <dd>
-            <a href="mailto:muslimfroko05@gmail.com" className={A}>
-              muslimfroko05@gmail.com
+            <a href="mailto:primastacksolutions@gmail.com" className={A}>
+              primastacksolutions@gmail.com
             </a>
           </dd>
         </div>

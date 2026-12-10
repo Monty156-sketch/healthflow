@@ -20,7 +20,7 @@ let lastAlert = 0;
 function alertOwner(screen: string, message: string) {
   if (process.env.NODE_ENV === "test" || Date.now() - lastAlert < 10 * 60 * 1000) return;
   lastAlert = Date.now();
-  const to = (process.env.ACCESS_REQUEST_NOTIFY ?? "muslimfroko05@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
+  const to = (process.env.ACCESS_REQUEST_NOTIFY ?? "primastacksolutions@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
   for (const t of to) void sendEmail({ to: t, subject: "HealthFlow server error", text: `A request failed on the server.\n${screen}\n${message}\n\nDetails are on the System health screen in the platform console.` }).catch(() => {});
 }
 
@@ -108,7 +108,7 @@ errorReportRouter.post("/", reportLimiter, async (req, res) => {
   res.status(201).json({ id: report.id });
 });
 
-/** What this person reported, and what PS Tech answered. */
+/** What this person reported, and what Prima Stack Solutions answered. */
 errorReportRouter.get("/mine", async (req, res) => {
   const me = liveUser(req);
   const rows = await prisma.errorReport.findMany({ where: { reportedBy: me.email }, orderBy: { createdAt: "desc" }, take: 50 });

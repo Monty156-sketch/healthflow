@@ -1,4 +1,4 @@
-// What users tell PS Tech, in one place: a summary, every comment, and a status so nothing is missed.
+// What users tell Prima Stack Solutions, in one place: a summary, every comment, and a status so nothing is missed.
 import { Router } from "express";
 import { z } from "zod";
 import type { Prisma } from "@healthflow/db";

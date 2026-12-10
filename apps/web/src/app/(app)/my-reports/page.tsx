@@ -14,7 +14,7 @@ export default function MyReports() {
   if (!data) return <Loading />;
   return (
     <>
-      <PageHeader title="Reports I sent" description="Problems you reported with Report a problem, and what PS Tech answered." />
+      <PageHeader title="Reports I sent" description="Problems you reported with Report a problem, and what Prima Stack Solutions answered." />
       {data.reports.length === 0 ? (
         <EmptyState title="You have not reported anything">If something goes wrong, use Report a problem at the bottom of the menu.</EmptyState>
       ) : (
@@ -25,7 +25,7 @@ export default function MyReports() {
               <p className="mt-1">{r.description}</p>
               {r.reply ? (
                 <div className="mt-2 rounded-[var(--radius)] border border-[var(--border)] border-l-[3px] border-l-[var(--accent)] px-3 py-2">
-                  <p className="text-sm text-[var(--muted)]">PS Tech replied{r.repliedAt ? `, ${showDateTime(r.repliedAt)}` : ""}</p>
+                  <p className="text-sm text-[var(--muted)]">Prima Stack Solutions replied{r.repliedAt ? `, ${showDateTime(r.repliedAt)}` : ""}</p>
                   <p>{r.reply}</p>
                 </div>
               ) : <p className="mt-1 text-sm text-[var(--muted)]">No reply yet.</p>}

@@ -2,7 +2,7 @@
 // Fire and forget: a failed email never stops the feedback being saved.
 import { appUrl, sendEmail } from "./email.js";
 
-const owners = () => (process.env.ACCESS_REQUEST_NOTIFY ?? "muslimfroko05@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
+const owners = () => (process.env.ACCESS_REQUEST_NOTIFY ?? "primastacksolutions@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
 
 const TOPIC: Record<string, string> = { GENERAL: "General comment", IDEA: "Idea", PROBLEM: "Problem", PRAISE: "Praise" };
 

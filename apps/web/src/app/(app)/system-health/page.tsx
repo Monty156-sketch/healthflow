@@ -53,7 +53,7 @@ export default function SystemHealthPage() {
   const { data, error, reload } = useResource<Health>(user?.role === "PLATFORM_ADMIN" ? "/api/platform/health" : null);
   const [problem, setProblem] = useState<string | null>(null);
 
-  if (user?.role !== "PLATFORM_ADMIN") return <Notice tone="warning">System health is for PS Tech platform admins.</Notice>;
+  if (user?.role !== "PLATFORM_ADMIN") return <Notice tone="warning">System health is for Prima Stack Solutions platform admins.</Notice>;
   if (error && !data) return <LoadError onRetry={reload} />;
   if (!data) return <Loading label="Checking the system" />;
 
