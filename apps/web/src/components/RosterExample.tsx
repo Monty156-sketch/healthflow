@@ -37,7 +37,7 @@ export function RosterExample() {
             </tr>
           </thead>
           <tbody>
-            {ROWS.map((r) => (
+            {ROWS.map((r, ri) => (
               <tr key={r.name}>
                 <th scope="row" className={`border-t border-[var(--border)] px-2 py-1.5 text-left font-normal ${r.finding ? "border-l-[3px] border-l-[var(--status-block)]" : ""}`}>
                   <span className="block font-medium">{r.name}</span>
@@ -47,8 +47,8 @@ export function RosterExample() {
                   <td key={i} className="border-t border-[var(--border)] px-1 py-1.5 text-center">
                     {c ? (
                       <span
-                        className="inline-flex h-8 w-full min-w-9 items-center justify-center rounded-[4px] text-xs font-semibold text-white"
-                        style={{ background: COLOUR[c], outline: r.finding && i >= r.finding.from && i <= r.finding.to ? "2px solid var(--status-block)" : undefined, outlineOffset: 1 }}
+                        className="chip-pop inline-flex h-8 w-full min-w-9 items-center justify-center rounded-[4px] text-xs font-semibold text-white"
+                        style={{ animationDelay: `${0.5 + (ri * 7 + i) * 0.035}s`, background: COLOUR[c], outline: r.finding && i >= r.finding.from && i <= r.finding.to ? "2px solid var(--status-block)" : undefined, outlineOffset: 1 }}
                         title={NAME[c]}
                       >
                         {NAME[c].slice(0, 3)}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui";
 import { PublicNav } from "@/components/PublicNav";
 import { RosterExample } from "@/components/RosterExample";
+import { Card, DrawLine, Float, Glow, LandingRoot, Reveal, RevealGroup, RevealItem, Rise, ScrollLine, Tick } from "@/components/landing";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,8 +14,12 @@ export const metadata: Metadata = {
 };
 
 const H2 = "text-2xl font-semibold leading-snug sm:text-3xl";
-const RULE = "border-t-2 border-t-[var(--gold-text)] pt-4";
-const SECTION = "mx-auto w-full max-w-6xl px-4 py-14 sm:px-5 sm:py-20";
+const SECTION = "mx-auto w-full max-w-6xl px-4 py-16 sm:px-5 sm:py-24";
+const EYEBROW = "mb-3 text-sm font-semibold tracking-[0.14em] text-[var(--gold-text)] uppercase";
+const CARD = "h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_1px_0_rgba(0,0,0,0.02),0_12px_32px_-18px_rgba(10,47,44,0.28)] transition-colors hover:border-[var(--accent)]";
+
+const CHECKS = ["Hours per day and per week", "Longest unbroken rest in each seven days", "Gap between consecutive shifts", "Consecutive duty days", "Consecutive nights", "Approved leave and minimum coverage"];
+const PROOF = ["Checked against the Labour Act", "Prints the A4 sheet you know", "Billed in cedis, Mobile Money accepted", "Works on staff phones"];
 
 const PROBLEMS = [
   { t: "Thirty-one days, by hand.", d: "A senior officer spends hours each month drawing a grid of staff against days, usually while carrying a clinical load." },
@@ -76,161 +81,249 @@ const JSON_LD = JSON.stringify({
 
 export default function LandingPage() {
   return (
-    <>
+    <LandingRoot>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
+      <ScrollLine />
       <PublicNav />
       <main id="main">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
 
-        <section className="on-ink grid-paper" aria-labelledby="hero">
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-14 sm:px-5 sm:py-20 lg:grid-cols-[5fr_6fr]">
+        <section className="on-ink grid-paper relative isolate overflow-hidden" aria-labelledby="hero">
+          <Glow />
+          <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-5 sm:py-24 lg:grid-cols-[5fr_6fr]">
             <div className="min-w-0">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="HealthFlow GH" width={112} height={112} className="mb-6 h-24 w-24 sm:h-28 sm:w-28" />
-              <h1 id="hero" className="text-4xl leading-[1.08] font-semibold sm:text-5xl">
-                Fair duty rosters, built on your own rules.
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-[var(--muted)]">
-                HealthFlow builds your monthly staff roster from your own shifts and rules, checks it against Ghana&apos;s Labour Act before it is published, and prints the A4 sheet your staff already recognise.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="/register">Register your facility</ButtonLink>
-                <ButtonLink href="#how" variant="secondary">
-                  See how it works
-                </ButtonLink>
-              </div>
-            </div>
-            <div className="on-paper min-w-0 rounded-[var(--radius)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
-              <RosterExample />
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-[var(--surface)]" aria-labelledby="problem">
-          <div className={SECTION}>
-            <h2 id="problem" className="sr-only">
-              The problem
-            </h2>
-            <div className="grid gap-8 md:grid-cols-3">
-              {PROBLEMS.map((p) => (
-                <div key={p.t} className={RULE}>
-                  <h3 className="text-lg font-semibold">{p.t}</h3>
-                  <p className="mt-2 leading-relaxed text-[var(--muted)]">{p.d}</p>
+              <Rise>
+                <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--accent-soft)] px-3 py-1.5 text-sm">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--gold)] shadow-[0_0_0_4px_rgba(217,172,60,0.25)]" />
+                  Piloting at Sombo Health Centre
+                </p>
+              </Rise>
+              <Rise delay={0.08}>
+                <h1 id="hero" className="text-4xl leading-[1.05] font-semibold sm:text-6xl">
+                  Fair duty rosters, built on <span className="shimmer-gold">your own rules.</span>
+                </h1>
+              </Rise>
+              <Rise delay={0.18}>
+                <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-[var(--muted)]">
+                  HealthFlow builds your monthly staff roster from your own shifts and rules, checks it against Ghana&apos;s Labour Act before it is published, and prints the A4 sheet your staff already recognise.
+                </p>
+              </Rise>
+              <Rise delay={0.28}>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <ButtonLink href="/register" className="sheen">Register your facility</ButtonLink>
+                  <ButtonLink href="#how" variant="secondary">
+                    See how it works
+                  </ButtonLink>
                 </div>
-              ))}
+              </Rise>
             </div>
+            <Float className="relative min-w-0">
+              <div className="on-paper min-w-0 rounded-2xl shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75)] ring-1 ring-white/10">
+                <RosterExample />
+              </div>
+            </Float>
           </div>
         </section>
 
-        <section id="how" className={SECTION} aria-labelledby="how-h">
-          <h2 id="how-h" className={H2}>
-            How it works
-          </h2>
-          <ol className="mt-8 grid gap-0 border-y border-[var(--border-strong)] sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <li key={s} className="border-b border-[var(--border)] px-1 py-5 last:border-b-0 sm:px-5 sm:odd:border-r lg:border-r lg:border-b-0 lg:first:pl-0 lg:last:border-r-0">
-                <span className="figures text-3xl font-semibold text-[var(--gold-text)]">{i + 1}</span>
-                <p className="mt-2 max-w-[24ch] leading-snug">{s}</p>
-              </li>
+        <section className="border-y border-[var(--border)] bg-[var(--surface)]" aria-label="At a glance">
+          <RevealGroup as="ul" className="mx-auto grid max-w-6xl gap-x-6 gap-y-3 px-4 py-5 sm:grid-cols-2 sm:px-5 lg:grid-cols-4">
+            {PROOF.map((p) => (
+              <RevealItem as="li" key={p} className="flex items-center gap-3 text-[15px] font-medium">
+                <Tick />
+                {p}
+              </RevealItem>
             ))}
-          </ol>
+          </RevealGroup>
+        </section>
+
+        <section aria-labelledby="problem">
+          <div className={SECTION}>
+            <Reveal>
+              <p className={EYEBROW}>The problem</p>
+              <h2 id="problem" className={`${H2} max-w-[22ch]`}>
+                The monthly roster is the hardest page in the facility.
+              </h2>
+            </Reveal>
+            <RevealGroup className="mt-10 grid gap-5 md:grid-cols-3">
+              {PROBLEMS.map((p, i) => (
+                <RevealItem key={p.t}>
+                  <Card className="h-full">
+                    <div className={CARD}>
+                      <span className="figures text-sm font-semibold text-[var(--gold-text)]">0{i + 1}</span>
+                      <h3 className="mt-3 text-xl font-semibold">{p.t}</h3>
+                      <p className="mt-2 leading-relaxed text-[var(--muted)]">{p.d}</p>
+                    </div>
+                  </Card>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </div>
+        </section>
+
+        <section id="how" className="on-ink" aria-labelledby="how-h">
+          <div className={SECTION}>
+            <Reveal>
+              <p className="mb-3 text-sm font-semibold tracking-[0.14em] text-[var(--accent-text)] uppercase">How it works</p>
+              <h2 id="how-h" className={H2}>
+                From your rules to a printed roster in four steps.
+              </h2>
+            </Reveal>
+            <div className="relative mt-12">
+              <DrawLine className="absolute top-5 right-[12%] left-[12%] hidden h-px lg:block" />
+              <RevealGroup as="ol" className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                {STEPS.map((s, i) => (
+                  <RevealItem as="li" key={s} className="flex gap-4 lg:flex-col lg:items-center lg:text-center">
+                    <span className="figures relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--gold)] text-lg font-semibold text-[#1a1405] shadow-[0_0_0_6px_var(--ink)]">{i + 1}</span>
+                    <p className="max-w-[24ch] pt-1.5 leading-snug lg:pt-3">{s}</p>
+                  </RevealItem>
+                ))}
+              </RevealGroup>
+            </div>
+          </div>
         </section>
 
         <section className="bg-[var(--surface)]" aria-labelledby="checked">
-          <div className={`${SECTION} grid gap-8 lg:grid-cols-[2fr_3fr]`}>
-            <h2 id="checked" className={H2}>
-              Checked before it is published.
-            </h2>
-            <div className="max-w-[68ch] space-y-4 leading-relaxed">
-              <p>
-                HealthFlow computes, for every staff member: hours per day and per week, the longest unbroken rest in each seven-day period, the gap between consecutive shifts, consecutive duty days and consecutive nights. It flags what breaches a limit, blocks publication where the breach is statutory, and records any override with a reason and a named approver.
-              </p>
-              <p>
-                A night shift running 20:00 to 08:00 is twelve hours against a normal working day of eight. Four of them in a week is forty-eight hours. A morning shift the day after a night shift is not possible at all. These are the things a manual roster misses, and the things a facility is asked about afterwards.
-              </p>
-              <p>At the end of the month, a signed compliance report shows how every duty was scheduled.</p>
-            </div>
+          <div className={`${SECTION} grid items-start gap-12 lg:grid-cols-[1fr_1fr]`}>
+            <Reveal>
+              <p className={EYEBROW}>Labour law, built in</p>
+              <h2 id="checked" className={H2}>
+                Checked before it is published.
+              </h2>
+              <div className="mt-6 max-w-[60ch] space-y-4 leading-relaxed">
+                <p>
+                  HealthFlow flags what breaches a limit, blocks publication where the breach is statutory, and records any override with a reason and a named approver.
+                </p>
+                <p>
+                  A night shift running 20:00 to 08:00 is twelve hours against a normal working day of eight. Four of them in a week is forty-eight hours. A morning shift the day after a night shift is not possible at all. These are the things a manual roster misses, and the things a facility is asked about afterwards.
+                </p>
+                <p>At the end of the month, a signed compliance report shows how every duty was scheduled.</p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="on-ink rounded-2xl p-6 shadow-[0_30px_70px_-30px_rgba(10,47,44,0.7)] sm:p-8">
+                <p className="text-sm font-semibold tracking-[0.14em] text-[var(--accent-text)] uppercase">Computed for every staff member</p>
+                <RevealGroup as="ul" className="mt-5 grid gap-3" stagger={0.1}>
+                  {CHECKS.map((c) => (
+                    <RevealItem as="li" key={c} className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--accent-soft)] px-4 py-3">
+                      <Tick />
+                      {c}
+                    </RevealItem>
+                  ))}
+                </RevealGroup>
+              </div>
+            </Reveal>
           </div>
         </section>
 
-        <section id="features" className={SECTION} aria-labelledby="features-h">
-          <h2 id="features-h" className={H2}>
-            What it does
-          </h2>
-          <ul className="mt-8 grid gap-x-10 sm:grid-cols-2">
-            {FEATURES.map((f) => (
-              <li key={f.t} className="grid gap-1 border-t border-[var(--border-strong)] py-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
-                <h3 className="font-semibold">{f.t}</h3>
-                <p className="text-[15px] text-[var(--muted)]">{f.d}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="on-ink" aria-labelledby="here">
+        <section id="features" aria-labelledby="features-h">
           <div className={SECTION}>
-            <h2 id="here" className={H2}>
-              Built for facilities here
-            </h2>
-            <ul className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
-              {HERE.map((h) => (
-                <li key={h} className="border-l-[3px] border-l-[var(--gold)] pl-4 text-lg leading-relaxed">
-                  {h}
-                </li>
+            <Reveal>
+              <p className={EYEBROW}>What it does</p>
+              <h2 id="features-h" className={H2}>
+                Everything the duty office does, in one place.
+              </h2>
+            </Reveal>
+            <RevealGroup as="ul" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
+              {FEATURES.map((f) => (
+                <RevealItem as="li" key={f.t}>
+                  <Card className="h-full">
+                    <div className={`${CARD} group relative overflow-hidden p-5`}>
+                      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[var(--gold)] transition-transform duration-500 group-hover:scale-x-100" />
+                      <h3 className="font-semibold">{f.t}</h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{f.d}</p>
+                    </div>
+                  </Card>
+                </RevealItem>
               ))}
-            </ul>
+            </RevealGroup>
           </div>
         </section>
 
-        <section id="pricing" className={SECTION} aria-labelledby="pricing-h">
-          <h2 id="pricing-h" className={H2}>
-            Pricing
-          </h2>
-          <p className="mt-3 max-w-2xl leading-relaxed">Prices are in Ghana cedis and depend on the number of staff. Setup and data migration are quoted separately.</p>
-          <p className="mt-4">
-            <Link href="/pricing" className="font-medium text-[var(--accent-text)] underline underline-offset-4">
-              See the plans
-            </Link>
-          </p>
+        <section className="on-ink relative isolate overflow-hidden" aria-labelledby="here">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-24 h-80 w-80 rounded-full bg-[var(--gold)] opacity-[0.10] blur-[100px]" />
+          <div className={SECTION}>
+            <Reveal>
+              <h2 id="here" className={H2}>
+                Built for facilities here
+              </h2>
+            </Reveal>
+            <RevealGroup as="ul" className="mt-10 grid gap-4 sm:grid-cols-2">
+              {HERE.map((h) => (
+                <RevealItem as="li" key={h}>
+                  <div className="h-full rounded-2xl border border-[var(--border)] bg-[var(--accent-soft)] p-6 text-lg leading-relaxed">{h}</div>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </div>
         </section>
 
-        <section className="bg-[var(--surface)]" aria-labelledby="used">
-          <div className={`${SECTION} max-w-3xl`}>
-            <h2 id="used" className={H2}>
-              Where it is being used
-            </h2>
-            <p className="mt-3 leading-relaxed">HealthFlow is currently being piloted at Sombo Health Centre in the Nadowli-Kaleo District, Upper West Region.</p>
+        <section id="pricing" aria-labelledby="pricing-h">
+          <div className={`${SECTION} grid gap-5 lg:grid-cols-2`}>
+            <Reveal>
+              <Card className="h-full">
+                <div className={`${CARD} p-8`}>
+                  <p className={EYEBROW}>Pricing</p>
+                  <h2 id="pricing-h" className={H2}>
+                    Priced in cedis, by staff size.
+                  </h2>
+                  <p className="mt-4 max-w-xl leading-relaxed">Prices are in Ghana cedis and depend on the number of staff. Setup and data migration are quoted separately.</p>
+                  <p className="mt-6">
+                    <Link href="/pricing" className="font-medium text-[var(--accent-text)] underline underline-offset-4">
+                      See the plans
+                    </Link>
+                  </p>
+                </div>
+              </Card>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <Card className="h-full">
+                <div className={`${CARD} p-8`}>
+                  <p className={EYEBROW}>In use</p>
+                  <h2 id="used" className={H2}>
+                    Where it is being used
+                  </h2>
+                  <p className="mt-4 leading-relaxed">HealthFlow is currently being piloted at Sombo Health Centre in the Nadowli-Kaleo District, Upper West Region.</p>
+                </div>
+              </Card>
+            </Reveal>
           </div>
         </section>
 
         <section id="faq" className={`${SECTION} max-w-3xl`} aria-labelledby="faq-h">
-          <h2 id="faq-h" className={H2}>
-            Questions a facility head asks
-          </h2>
-          <div className="mt-6 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-            {FAQ.map((f) => (
-              <details key={f.q} className="group py-3">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span aria-hidden="true" className="text-[var(--muted)] transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="pb-2 leading-relaxed text-[var(--muted)]">{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <Reveal>
+            <h2 id="faq-h" className={H2}>
+              Questions a facility head asks
+            </h2>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <div className="mt-8 divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+              {FAQ.map((f) => (
+                <details key={f.q} className="group px-5 py-1 transition-colors open:bg-[var(--surface-2)]">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <span aria-hidden="true" className="text-xl text-[var(--muted)] transition-transform duration-300 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="pb-4 leading-relaxed text-[var(--muted)]">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </Reveal>
         </section>
 
-        <section className="border-t-4 border-t-[var(--gold)] bg-[var(--surface)]" aria-labelledby="cta">
-          <div className={`${SECTION} flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between`}>
-            <h2 id="cta" className="max-w-[28ch] text-2xl font-semibold">
-              Register your facility and give your staff a code.
-            </h2>
-            <ButtonLink href="/register">Register your facility</ButtonLink>
-          </div>
+        <section className="on-ink relative isolate overflow-hidden" aria-labelledby="cta">
+          <Glow />
+          <Reveal className="relative">
+            <div className={`${SECTION} flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between`}>
+              <h2 id="cta" className="max-w-[24ch] text-3xl font-semibold sm:text-4xl">
+                Register your facility and give your staff a code.
+              </h2>
+              <ButtonLink href="/register" className="sheen">Register your facility</ButtonLink>
+            </div>
+          </Reveal>
         </section>
       </main>
-    </>
+    </LandingRoot>
   );
 }

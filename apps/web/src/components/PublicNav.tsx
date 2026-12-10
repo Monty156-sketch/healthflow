@@ -16,7 +16,7 @@ const LINKS = [
  */
 export function PublicNav() {
   return (
-    <header className="on-ink no-print sticky top-0 z-30 border-b border-[var(--border)]">
+    <header className="on-ink glass no-print sticky top-0 z-30 border-b border-[var(--border)]">
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:px-5">
         <Link href="/" className="mr-auto flex min-h-11 items-center gap-2 font-semibold">
           {/* eslint-disable-next-line @next/next/no-img-element */}
