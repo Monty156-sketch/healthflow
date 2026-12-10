@@ -265,7 +265,7 @@ function DirectFeed({ d, address, onChanged }: { d: Device; address: string | nu
             On the machine open Menu, Comm., Cloud Server Setting and set: Server Mode ADMS; Enable Domain Name ON; Server Address {address}; Server Port 80; Enable Proxy Server OFF. Then press OK and wait a minute. A machine can send to one place only, so ZKBio Time stops receiving its punches. Write down the old settings first, so you can put them back.
           </Notice>
         ) : (
-          <Notice tone="warning">The web address for machines is not set up yet, so there is nothing to type on the machine. Ask PS Tech to finish that step.</Notice>
+          <Notice tone="warning">The web address for machines is not set up yet, so there is nothing to type on the machine. Ask Prima Stack Solutions to finish that step.</Notice>
         )
       ) : (
         <p className="text-sm text-[var(--muted)]">Type the machine&apos;s serial number and save it. HealthFlow recognises the machine by it.</p>

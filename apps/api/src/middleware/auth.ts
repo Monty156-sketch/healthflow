@@ -44,7 +44,7 @@ export function requireRole(...roles: AccessTokenPayload["role"][]) {
  * `resolveScope`. A district officer gets every facility with an active
  * DistrictGrant; a facility-scoped user gets exactly their own facility.
  *
- * A platform admin gets none. Per the spec (Part 3, 7.5) PS Tech sees a
+ * A platform admin gets none. Per the spec (Part 3, 7.5) Prima Stack Solutions sees a
  * facility's data only through a logged, time-limited support session
  * (Wave 7), never by standing access.
  */

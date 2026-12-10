@@ -8,7 +8,7 @@ const WINDOW_MS = 10 * 60 * 1000;
 export const BURST_THRESHOLD = 15;
 const QUIET_MS = 60 * 60 * 1000;
 
-const owners = () => (process.env.ACCESS_REQUEST_NOTIFY ?? "muslimfroko05@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
+const owners = () => (process.env.ACCESS_REQUEST_NOTIFY ?? "primastacksolutions@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
 
 /** At most one message per kind per hour, so an attack cannot also flood the inbox. The check and the mark are one write-after-read; a rare double send is harmless. */
 async function throttled(kind: string, key: string | null, now: number) {

@@ -27,7 +27,7 @@ const limiter = rateLimit({
 });
 
 function notifyList(): string[] {
-  const raw = process.env.ACCESS_REQUEST_NOTIFY ?? "muslimfroko05@gmail.com";
+  const raw = process.env.ACCESS_REQUEST_NOTIFY ?? "primastacksolutions@gmail.com";
   return raw.split(",").map((s) => s.trim()).filter(Boolean);
 }
 
@@ -85,7 +85,7 @@ const districtInput = z.object({
 });
 
 /**
- * A district registers itself. It waits for approval: until PS Tech approves it
+ * A district registers itself. It waits for approval: until Prima Stack Solutions approves it
  * the district is not in the directory and the officer cannot sign in.
  */
 publicRouter.post("/districts/register", limiter, async (req, res) => {
@@ -134,7 +134,7 @@ publicRouter.post("/districts/register", limiter, async (req, res) => {
     sendEmail({
       to: input.contactEmail,
       subject: "We have your HealthFlow district registration",
-      text: `Dear ${input.contactName},\n\nThank you for registering ${district.name} on HealthFlow. ${regionOffice ? `Your regional office, ${regionOffice.name}, must approve ${district.name} first. ` : ""}We check each district before it goes live, usually within ${RESPONSE_HOURS} hours. You can sign in once it is approved. We will email you.\n\nIf it is urgent, call 055 457 1800 or 024 618 7422.\n\nPS Tech, Wa, Upper West Region, Ghana`,
+      text: `Dear ${input.contactName},\n\nThank you for registering ${district.name} on HealthFlow. ${regionOffice ? `Your regional office, ${regionOffice.name}, must approve ${district.name} first. ` : ""}We check each district before it goes live, usually within ${RESPONSE_HOURS} hours. You can sign in once it is approved. We will email you.\n\nIf it is urgent, call 055 457 1800 or 024 618 7422.\n\nPrima Stack Solutions, Wa, Upper West Region, Ghana`,
     }),
   ]);
   res.status(201).json({ ok: true, responseHours: RESPONSE_HOURS });
@@ -155,7 +155,7 @@ const regionInput = z.object({
 });
 
 /**
- * A regional office registers itself. It waits for PS Tech to approve it. Once
+ * A regional office registers itself. It waits for Prima Stack Solutions to approve it. Once
  * approved, districts under the same agency can choose it, and it approves them.
  */
 publicRouter.post("/regions/register", limiter, async (req, res) => {
@@ -190,7 +190,7 @@ publicRouter.post("/regions/register", limiter, async (req, res) => {
     sendEmail({
       to: input.contactEmail,
       subject: "We have your HealthFlow regional registration",
-      text: `Dear ${input.contactName},\n\nThank you for registering the ${input.region} regional office on HealthFlow. We check each office before it goes live, usually within ${RESPONSE_HOURS} hours. You can sign in once it is approved. We will email you.\n\nIf it is urgent, call 055 457 1800 or 024 618 7422.\n\nPS Tech, Wa, Upper West Region, Ghana`,
+      text: `Dear ${input.contactName},\n\nThank you for registering the ${input.region} regional office on HealthFlow. We check each office before it goes live, usually within ${RESPONSE_HOURS} hours. You can sign in once it is approved. We will email you.\n\nIf it is urgent, call 055 457 1800 or 024 618 7422.\n\nPrima Stack Solutions, Wa, Upper West Region, Ghana`,
     }),
   ]);
   res.status(201).json({ ok: true, responseHours: RESPONSE_HOURS });

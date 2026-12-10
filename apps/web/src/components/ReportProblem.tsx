@@ -111,7 +111,7 @@ export function ReportProblem() {
       </Button>
       {sent && (
         <div className="mt-1">
-          <Notice tone="success">Thank you. Your report was sent to PS Tech.</Notice>
+          <Notice tone="success">Thank you. Your report was sent to Prima Stack Solutions.</Notice>
         </div>
       )}
       <ConfirmDialog open={open} title="Report a problem" confirmLabel="Send report" busy={busy} onConfirm={send} onCancel={() => setOpen(false)}>

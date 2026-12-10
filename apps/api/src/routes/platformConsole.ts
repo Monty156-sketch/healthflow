@@ -1,4 +1,4 @@
-// The platform console: what needs PS Tech today. Mounted under /api/platform
+// The platform console: what needs Prima Stack Solutions today. Mounted under /api/platform
 // behind the platform-only guard. There is no delete anywhere in it: things
 // are deactivated, suspended, archived or written off. Anything that touches a
 // facility is also written to that facility's own audit log.
@@ -95,7 +95,7 @@ consoleRouter.get("/trials", async (_req, res) => {
 
 // ------------------------------------------------------------- activity
 
-/** The platform's own log: what PS Tech staff did, newest first. Facility logs are not read here. */
+/** The platform's own log: what Prima Stack Solutions staff did, newest first. Facility logs are not read here. */
 consoleRouter.get("/activity", async (req, res) => {
   const before = typeof req.query.before === "string" ? new Date(req.query.before) : null;
   const rows = await prisma.auditLog.findMany({
@@ -199,7 +199,7 @@ consoleRouter.post("/districts/:id/approve", async (req, res) => {
   const claimed = await claimFacilitiesFor(d);
   await platformAudit(req, "district_approved", `${liveUser(req).displayName} approved the district ${d.name}. Its officer can now sign in.${claimed ? ` ${claimed} ${claimed === 1 ? "facility that had chosen" : "facilities that had chosen"} this district ${claimed === 1 ? "was" : "were"} linked to it.` : ""}`, { entityType: "District", entityId: d.id });
   if (d.contactEmail) {
-    void sendEmail({ to: d.contactEmail, subject: "Your HealthFlow district is approved", text: `Dear ${d.contactName ?? "officer"},\n\n${d.name} is approved on HealthFlow. Sign in at ${appUrl("/district/login")} with the email and password you registered with.\n\nPS Tech, Wa, Upper West Region, Ghana` });
+    void sendEmail({ to: d.contactEmail, subject: "Your HealthFlow district is approved", text: `Dear ${d.contactName ?? "officer"},\n\n${d.name} is approved on HealthFlow. Sign in at ${appUrl("/district/login")} with the email and password you registered with.\n\nPrima Stack Solutions, Wa, Upper West Region, Ghana` });
   }
   res.json({ ok: true });
 });

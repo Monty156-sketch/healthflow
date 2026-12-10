@@ -81,7 +81,7 @@ export default function FeedbackPage() {
               {f.note && note?.id !== f.id && <p className="mt-1 text-sm">Our note: {f.note}</p>}
               {note?.id === f.id ? (
                 <div className="mt-2 max-w-xl space-y-2">
-                  <Textarea aria-label="Note for PS Tech, not shown to the user" rows={2} value={note.text} onChange={(e) => setNote({ id: f.id, text: e.target.value })} />
+                  <Textarea aria-label="Note for Prima Stack Solutions, not shown to the user" rows={2} value={note.text} onChange={(e) => setNote({ id: f.id, text: e.target.value })} />
                   <div className="flex gap-2"><Button onClick={() => mark(f.id, { note: note.text })}>Save note</Button><Button variant="secondary" onClick={() => setNote(null)}>Cancel</Button></div>
                 </div>
               ) : (

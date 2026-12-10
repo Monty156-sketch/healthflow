@@ -37,7 +37,7 @@ The API and the database should sit in the same region (both in Frankfurt). A Re
 
 A ZKTeco machine set to ADMS (Menu, Comm., Cloud Server Setting) can send each punch to HealthFlow with no PC and no ZKBio Time. The receiver is `/api/iclock` on the API. The Worker answers `/iclock/...` on the website's domain and forwards it there. Tested against the MB460 menu only through photos; no real machine has been connected yet.
 
-**One-time setup (PS Tech)**
+**One-time setup (Prima Stack Solutions)**
 
 1. In Cloudflare, Workers & Pages, healthflow, Settings, Domains & Routes, add a **custom domain** on a domain you own, for example `clock.yourdomain.com`. Many of these machines cannot use https, and our own `workers.dev` address is https only.
 2. For that one name only, allow plain http: Rules, Configuration Rules, "Hostname equals `clock.yourdomain.com`", set **Always Use HTTPS: Off**. Do not turn it off for the whole zone. The Worker sends every address other than `/iclock/...` to https by itself, so no password travels in the clear even on that name.
@@ -66,7 +66,7 @@ A ZKTeco machine set to ADMS (Menu, Comm., Cloud Server Setting) can send each p
 
 ## Email
 
-Used for password resets and for the "new facility registered" alert to PS Tech. Nothing else depends on it.
+Used for password resets and for the "new facility registered" alert to Prima Stack Solutions. Nothing else depends on it.
 
 **Gmail (free, no domain).** The API sends as a Gmail account you own, through Google's web API. It does not use SMTP, which Render's free plan blocks. Gmail allows about 500 recipients a day, which is plenty for this. Use a Gmail account made for HealthFlow if you can, because sent mail appears in its Sent folder.
 
@@ -76,7 +76,7 @@ Used for password resets and for the "new facility registered" alert to PS Tech.
 4. **Credentials, Create credentials, OAuth client ID**: type Web application. Under authorized redirect URIs add `https://developers.google.com/oauthplayground`. Copy the client ID and client secret.
 5. Open <https://developers.google.com/oauthplayground>. Click the gear, tick **Use your own OAuth credentials**, and paste the client ID and secret. In step 1 type the scope `https://www.googleapis.com/auth/gmail.send` and press Authorize APIs. Sign in with the Gmail account, press Advanced, then continue to the app, and allow it. In step 2 press **Exchange authorization code for tokens** and copy the **Refresh token**.
 6. On Render, healthflow-api, Environment, set `GMAIL_USER` (the address), `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET` and `GMAIL_REFRESH_TOKEN`. Save and wait for the deploy.
-7. Test: register a test facility, or ask for a password reset for a real address. PS Tech's alert goes to `ACCESS_REQUEST_NOTIFY`.
+7. Test: register a test facility, or ask for a password reset for a real address. Prima Stack Solutions' alert goes to `ACCESS_REQUEST_NOTIFY`.
 
 If email stops working, the usual cause is that Google ended the refresh token (the app was in Testing, the Gmail password was changed, or access was removed at <https://myaccount.google.com/permissions>). Repeat step 5 and replace `GMAIL_REFRESH_TOKEN`. The Render log line is "Google refused the sign-in".
 
@@ -103,7 +103,7 @@ Either way, prove it: after setting the variables, a facility administrator open
 
 ## WhatsApp duty reminders
 
-Off until PS Tech sets it up. Nothing is sent without all of: the server keys, the facility switch (Settings, WhatsApp duty reminders), and each person's own choice (Account, WhatsApp duty reminders).
+Off until Prima Stack Solutions sets it up. Nothing is sent without all of: the server keys, the facility switch (Settings, WhatsApp duty reminders), and each person's own choice (Account, WhatsApp duty reminders).
 
 1. Create a Meta business account and a WhatsApp Business Platform app (developers.facebook.com), add a business phone number, and get a permanent access token.
 2. Create and submit this message template, category Utility, language English (`en`), name `duty_reminder`. It must be approved before anything can be sent:

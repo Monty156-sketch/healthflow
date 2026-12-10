@@ -29,7 +29,7 @@ export default function ActivityPage() {
   }
   return (
     <>
-      <PageHeader title="Activity" description="What PS Tech staff have done in the console: setting up facilities, approving districts, changing plans and opening support sessions." />
+      <PageHeader title="Activity" description="What Prima Stack Solutions staff have done in the console: setting up facilities, approving districts, changing plans and opening support sessions." />
       {entries.length === 0 ? (
         <EmptyState title="Nothing recorded yet" />
       ) : (

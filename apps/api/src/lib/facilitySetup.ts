@@ -104,7 +104,7 @@ export async function ensureStarterNotice(facilityId: string, facilityName: stri
   const existing = await prisma.privacyNotice.findFirst({ where: { facilityId, publishedAt: { not: null } } });
   if (existing) return { notice: existing, starterNotice: false };
   const notice = await prisma.privacyNotice.create({
-    data: { facilityId, version: "1", body: noticeTemplate(facilityName).replace(/Data protection contact:.*$/m, "Data protection contact: the facility administrator."), publishedAt: new Date(), publishedBy: "PS Tech (starter notice)" },
+    data: { facilityId, version: "1", body: noticeTemplate(facilityName).replace(/Data protection contact:.*$/m, "Data protection contact: the facility administrator."), publishedAt: new Date(), publishedBy: "Prima Stack Solutions (starter notice)" },
   });
   return { notice, starterNotice: true };
 }
@@ -120,7 +120,7 @@ export async function inviteFirstAdmin(facilityId: string, facilityName: string,
   const emailed = await sendEmail({
     to: email,
     subject: `Your HealthFlow account at ${facilityName}`,
-    text: `PS Tech has set up ${facilityName} on HealthFlow and invited you as its administrator.\n\nOpen this link to create your account. It works for ${INVITATION_DAYS} days:\n${url}\n\nYou will choose a password and set up an authenticator app on your phone.\n\nIf you were not expecting this, you can ignore it.`,
+    text: `Prima Stack Solutions has set up ${facilityName} on HealthFlow and invited you as its administrator.\n\nOpen this link to create your account. It works for ${INVITATION_DAYS} days:\n${url}\n\nYou will choose a password and set up an authenticator app on your phone.\n\nIf you were not expecting this, you can ignore it.`,
   });
   return { url, expiresAt, emailed, starterNotice };
 }

@@ -31,7 +31,7 @@ export const NOTE_CATEGORIES: NoteCategory[] = [
 
 export const ALWAYS_SENT = [
   "A change to your own duties, such as a duty that has moved or being put back on the roster",
-  "Overdue returns from leave, privacy and retention notices, and messages from PS Tech support",
+  "Overdue returns from leave, privacy and retention notices, and messages from Prima Stack Solutions support",
 ];
 
 const byType = new Map(NOTE_CATEGORIES.flatMap((c) => c.types.map((t) => [t, c.key] as const)));

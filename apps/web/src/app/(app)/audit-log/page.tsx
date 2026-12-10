@@ -46,8 +46,8 @@ function SupportHistory() {
   if (!data || data.sessions.length === 0) return null;
   return (
     <section className="mb-6 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4" aria-labelledby="support-h">
-      <h2 id="support-h" className="font-semibold">PS Tech support access</h2>
-      <p className="mb-2 text-sm text-[var(--muted)]">PS Tech support visits, with the reason.</p>
+      <h2 id="support-h" className="font-semibold">Prima Stack Solutions support access</h2>
+      <p className="mb-2 text-sm text-[var(--muted)]">Prima Stack Solutions support visits, with the reason.</p>
       <ul className="divide-y divide-[var(--border)] text-[15px]">
         {data.sessions.map((s) => (
           <li key={s.id} className="py-2">

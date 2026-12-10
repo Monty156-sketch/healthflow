@@ -1,4 +1,4 @@
-// The text of the Terms of Service and the Privacy Policy. Details PS Tech
+// The text of the Terms of Service and the Privacy Policy. Details Prima Stack Solutions
 // has not yet confirmed are written as {{to be confirmed: what}} and show as
 // marked gaps on the page, so nothing is stated that has not been checked.
 
@@ -31,7 +31,7 @@ export const TERMS: LegalDoc = {
     {
       title: "Who these terms are between",
       blocks: [
-        p("These terms form an agreement between **PS Tech**, {{to be confirmed: registration status}}, of {{to be confirmed: registered address}}, Ghana (\"PS Tech\", \"we\", \"us\"), and the health facility or organisation that subscribes to HealthFlow (\"the Facility\", \"you\")."),
+        p("These terms form an agreement between **Prima Stack Solutions**, {{to be confirmed: registration status}}, of {{to be confirmed: registered address}}, Ghana (\"Prima Stack Solutions\", \"we\", \"us\"), and the health facility or organisation that subscribes to HealthFlow (\"the Facility\", \"you\")."),
         p("By creating an account, or by using HealthFlow, you agree to these terms. If you are agreeing on behalf of a facility, you confirm you are authorised to do so."),
       ],
     },
@@ -90,7 +90,7 @@ export const TERMS: LegalDoc = {
     },
     {
       title: "Our intellectual property",
-      blocks: [p("HealthFlow, meaning the software, its design and its documentation, belongs to PS Tech. These terms grant you a non-exclusive, non-transferable right to use it during your subscription. Nothing transfers ownership.")],
+      blocks: [p("HealthFlow, meaning the software, its design and its documentation, belongs to Prima Stack Solutions. These terms grant you a non-exclusive, non-transferable right to use it during your subscription. Nothing transfers ownership.")],
     },
     {
       title: "Confidentiality",
@@ -132,7 +132,7 @@ export const TERMS: LegalDoc = {
     },
     {
       title: "Notices",
-      blocks: [p("Notices to us: muslimfroko05@gmail.com and {{to be confirmed: postal address}}. Notices to you: the email address of your registered facility administrator.")],
+      blocks: [p("Notices to us: primastacksolutions@gmail.com and {{to be confirmed: postal address}}. Notices to you: the email address of your registered facility administrator.")],
     },
   ],
 };
@@ -145,9 +145,9 @@ export const PRIVACY: LegalDoc = {
     {
       title: "Who we are",
       blocks: [
-        p("HealthFlow is operated by **PS Tech**, {{to be confirmed: registration details}}, of {{to be confirmed: registered address}}, Ghana."),
+        p("HealthFlow is operated by **Prima Stack Solutions**, {{to be confirmed: registration details}}, of {{to be confirmed: registered address}}, Ghana."),
         p("Registration with Ghana's Data Protection Commission as a data processor: {{to be confirmed: registration number}}."),
-        p("Our data protection contact is reachable at **muslimfroko05@gmail.com** and **055 457 1800**."),
+        p("Our data protection contact is reachable at **primastacksolutions@gmail.com** and **055 457 1800**."),
       ],
     },
     {
@@ -217,7 +217,7 @@ export const PRIVACY: LegalDoc = {
       blocks: [
         p("Every person whose personal data is held has the right to be told what is held, to have inaccurate data corrected, to object to processing, to have data erased in some circumstances, and to receive a copy of their data in a portable format."),
         p("**If you are a member of staff at a facility using HealthFlow,** your facility is the controller and handles your requests, and we assist them. Ask your facility's in-charge for a copy of what is held about you."),
-        p("**If you are a website visitor or a facility contact,** email **muslimfroko05@gmail.com** and we will respond within 14 days."),
+        p("**If you are a website visitor or a facility contact,** email **primastacksolutions@gmail.com** and we will respond within 14 days."),
         p("You also have the right to complain to the **Data Protection Commission** of Ghana."),
       ],
     },
@@ -287,7 +287,7 @@ export const DPA: LegalDoc = {
       title: "Parties and roles",
       blocks: [
         p("**The Controller:** the facility named in its subscription, at the address given there."),
-        p("**The Processor:** PS Tech, {{to be confirmed: registration details}}, of {{to be confirmed: registered address}}, Ghana."),
+        p("**The Processor:** Prima Stack Solutions, {{to be confirmed: registration details}}, of {{to be confirmed: registered address}}, Ghana."),
         p("The Controller determines the purposes and means of processing staff personal data. The Processor processes it only on the Controller's documented instructions. Both are bound by the Data Protection Act 2012 (Act 843) and each is responsible for its own registration with the Data Protection Commission."),
       ],
     },
@@ -407,7 +407,7 @@ export const SECURITY: LegalDoc = {
   effective: "18 October 2026",
   sections: [
     { title: "Read this before approving", blocks: [p("This page describes the technical and organisational measures HealthFlow applies to staff personal data, so a district health directorate can review them before approval.")] },
-    { title: "Measures", blocks: [{ ul: ["**Encryption in transit and at rest.** All data is transmitted over TLS and encrypted at rest.", "**Role-based access and least privilege.** Every action is scoped to the caller's facility or district.", "**Multi-factor authentication** for facility administrators, district officers and PS Tech staff, with no option to skip.", "**Append-only audit logging.** Every material change is recorded with who made it and when. Changes to a person's status, attendance corrections, accepted rule findings, restored rosters, write-offs and data-request decisions also record the reason given.", "**Backups.** The database host keeps a point-in-time history for the window its plan allows, and a separate encrypted export is taken every week and held outside the host for 30 days. The weekly export means we can lose up to a week of changes if the host's own history is also unavailable."] }] },
+    { title: "Measures", blocks: [{ ul: ["**Encryption in transit and at rest.** All data is transmitted over TLS and encrypted at rest.", "**Role-based access and least privilege.** Every action is scoped to the caller's facility or district.", "**Multi-factor authentication** for facility administrators, district officers and Prima Stack Solutions staff, with no option to skip.", "**Append-only audit logging.** Every material change is recorded with who made it and when. Changes to a person's status, attendance corrections, accepted rule findings, restored rosters, write-offs and data-request decisions also record the reason given.", "**Backups.** The database host keeps a point-in-time history for the window its plan allows, and a separate encrypted export is taken every week and held outside the host for 30 days. The weekly export means we can lose up to a week of changes if the host's own history is also unavailable."] }] },
     { title: "Where the data is hosted", blocks: [p("HealthFlow runs on Cloudflare (the website), Render (the application server) and Neon (the database).")] },
     { title: "Sub-processors", blocks: [{ ul: ["Cloudflare: website delivery", "Render: application server", "Neon: database", "Resend: sending email", "Paystack: online payments. It receives the administrator's email address and the invoice amount only."] }, p("No other sub-processor processes personal data.")] },
     { title: "Data Protection Commission registration", blocks: [p("Registration is pending. The registration number will be shown here once issued.")] },

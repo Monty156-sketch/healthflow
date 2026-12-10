@@ -11,7 +11,7 @@ export default function RegisterRegionPage() {
   return (
     <PublicPage
       title="Register your regional office"
-      intro="A regional office registers once. After PS Tech checks the details, districts under the same agency can choose it, and you approve each one. You see a facility's coverage, establishment and leave only when that facility has chosen to share it."
+      intro="A regional office registers once. After Prima Stack Solutions checks the details, districts under the same agency can choose it, and you approve each one. You see a facility's coverage, establishment and leave only when that facility has chosen to share it."
     >
       <RegionRegisterForm />
     </PublicPage>

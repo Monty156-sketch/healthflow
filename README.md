@@ -106,7 +106,7 @@ it is safe to run again. Set these in `packages/db/.env`:
 A new account gets two-step sign-in already set up: the seed prints its
 authenticator key and recovery codes once. Keep the recovery codes private.
 
-The platform admin does not see facility data. Under the spec, PS Tech
+The platform admin does not see facility data. Under the spec, Prima Stack Solutions
 reaches a facility only through a logged, time-limited support session,
 which arrives with the platform console. Use the facility admin account for
 the facility screens.

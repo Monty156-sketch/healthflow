@@ -400,9 +400,9 @@ function LockedScreen({ access, facility, onSignOut, children }: { access: Acces
     : access.status === "DECLINED" ? "Registration not approved"
     : access.canPay ? "Payment is due" : "Access is paused";
   const text =
-    access.status === "PENDING" ? "PS Tech checks each new facility before it opens. We may telephone you. You will get an email as soon as it is approved, and your trial starts then. Questions: 055 457 1800."
-    : access.status === "SUSPENDED" ? `${access.note ?? "This facility's account has been suspended."} Contact PS Tech on 055 457 1800 to have it reinstated.`
-    : access.status === "DECLINED" ? `${access.note ?? "This registration was not approved."} If this is a mistake, call PS Tech on 055 457 1800.`
+    access.status === "PENDING" ? "Prima Stack Solutions checks each new facility before it opens. We may telephone you. You will get an email as soon as it is approved, and your trial starts then. Questions: 055 457 1800."
+    : access.status === "SUSPENDED" ? `${access.note ?? "This facility's account has been suspended."} Contact Prima Stack Solutions on 055 457 1800 to have it reinstated.`
+    : access.status === "DECLINED" ? `${access.note ?? "This registration was not approved."} If this is a mistake, call Prima Stack Solutions on 055 457 1800.`
     : access.canPay ? `Your ${access.kind === "trial" ? "trial" : "paid month"}${access.endsOn ? ` ended on ${showDate(access.endsOn)}` : " has ended"}. Pay the bill below and HealthFlow opens again for you and your staff straight away.`
     : "HealthFlow is paused for this facility because its bill has not been paid. Ask your facility administrator to pay it. Access returns as soon as it is paid.";
   return (
@@ -513,7 +513,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       {supporting && support && (
         <div role="status" className="no-print border-b border-[var(--status-warning)] bg-[var(--status-warning-soft)] px-4 py-2 text-sm">
-          <span className="font-medium">PS Tech support at {support.facility}.</span>{" "}
+          <span className="font-medium">Prima Stack Solutions support at {support.facility}.</span>{" "}
           {support.level === "FULL" ? "Full access: changes you make are written to the facility's audit log." : "Read only."} Ends by itself at {new Date(support.expiresAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}.{" "}
           <button type="button" className="min-h-8 font-medium underline underline-offset-2" onClick={() => { setSupport(null); setSupportState(null); router.push("/platform/support"); }}>Leave facility</button>
         </div>
@@ -581,7 +581,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             )}
             {data?.facility.status === "SUSPENDED" && (
               <div className="mb-4">
-                <Notice tone="warning">This facility&apos;s account is suspended. Contact PS Tech.</Notice>
+                <Notice tone="warning">This facility&apos;s account is suspended. Contact Prima Stack Solutions.</Notice>
               </div>
             )}
             {access.data?.reminder && access.data.endsOn && access.data.daysLeft !== null && (

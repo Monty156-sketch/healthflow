@@ -7,7 +7,7 @@ export async function platformAudit(req: Request, action: string, summary: strin
   const who = liveUser(req);
   await writeAuditLog({ facilityId: null, actorEmail: who.email, action: `platform_${action}`, entityType: opts.entityType, entityId: opts.entityId, summary });
   if (opts.facilityId) {
-    await writeAuditLog({ facilityId: opts.facilityId, actorEmail: who.email, action: `platform_${action}`, entityType: opts.entityType, entityId: opts.entityId, summary: `PS Tech (support access): ${summary}` });
+    await writeAuditLog({ facilityId: opts.facilityId, actorEmail: who.email, action: `platform_${action}`, entityType: opts.entityType, entityId: opts.entityId, summary: `Prima Stack Solutions (support access): ${summary}` });
   }
 }
 

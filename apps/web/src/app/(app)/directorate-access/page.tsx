@@ -25,14 +25,14 @@ export default function DirectorateAccess() {
   const { data, error, reload } = useResource<Data>("/api/facility/directorate");
   const [picked, setPicked] = useState<string[] | null>(null);
   const [msg, setMsg] = useState<{ tone: "success" | "block"; text: string } | null>(null);
-  if (flags?.["district.oversight"] === false) return <><PageHeader title="Directorate access" /><Notice tone="neutral">District oversight is not switched on for your facility yet. PS Tech is introducing it directorate by directorate. Call us if you would like it.</Notice></>;
+  if (flags?.["district.oversight"] === false) return <><PageHeader title="Directorate access" /><Notice tone="neutral">District oversight is not switched on for your facility yet. Prima Stack Solutions is introducing it directorate by directorate. Call us if you would like it.</Notice></>;
   if (error && !data) return <LoadError onRetry={reload} />;
   if (!data) return <Loading label="Loading directorate access" />;
   if (!data.district) {
     return (
       <>
         <PageHeader title="Directorate access" />
-        <EmptyState title="Your facility is not placed in a district">PS Tech sets this. Until then, nobody outside the facility can see anything.</EmptyState>
+        <EmptyState title="Your facility is not placed in a district">Prima Stack Solutions sets this. Until then, nobody outside the facility can see anything.</EmptyState>
       </>
     );
   }

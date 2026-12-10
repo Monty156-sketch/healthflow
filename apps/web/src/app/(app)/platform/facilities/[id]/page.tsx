@@ -132,7 +132,7 @@ export default function FacilityDetail({ params }: { params: Promise<{ id: strin
               ))}
             </ul>
           </Panel>
-          <Panel title="Support access" description="Every time PS Tech has looked at this facility's data. The facility sees the same list.">
+          <Panel title="Support access" description="Every time Prima Stack Solutions has looked at this facility's data. The facility sees the same list.">
             {data.supportSessions.length === 0 ? (
               <p className="text-[var(--muted)]">Never.</p>
             ) : (

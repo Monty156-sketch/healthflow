@@ -59,7 +59,7 @@ billingRouter.post("/invoices", async (req, res) => {
   const f = await prisma.facility.findUniqueOrThrow({ where: { id: who.facilityId }, select: { status: true } });
   if (!["TRIAL", "ACTIVE", "LAPSED"].includes(f.status)) return res.status(409).json({ error: "not_open", message: "An invoice cannot be raised for this account." });
   const inv = await issueRenewalInvoice(who.facilityId);
-  if (!inv) return res.status(409).json({ error: "no_plan", message: "No plan is set for your facility yet, so there is nothing to invoice. Contact PS Tech." });
+  if (!inv) return res.status(409).json({ error: "no_plan", message: "No plan is set for your facility yet, so there is nothing to invoice. Contact Prima Stack Solutions." });
   res.status(201).json({ id: inv.id, number: inv.invoiceNumber });
 });
 

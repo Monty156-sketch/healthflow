@@ -34,7 +34,7 @@ directorateRouter.put("/", allowRoles(...ADMIN_ROLES), async (req, res) => {
   const input = parseOr400(putInput, req.body, res);
   if (!input) return;
   const f = await prisma.facility.findUniqueOrThrow({ where: { id: who.facilityId }, select: { district: { select: { id: true, name: true } } } });
-  if (!f.district) return res.status(409).json({ error: "no_district", message: "Your facility is not placed in a district yet. Ask PS Tech to set it." });
+  if (!f.district) return res.status(409).json({ error: "no_district", message: "Your facility is not placed in a district yet. Ask Prima Stack Solutions to set it." });
   const scopes = [...new Set(input.scopes)];
   const active = await prisma.districtGrant.findFirst({ where: { facilityId: who.facilityId, districtId: f.district.id, status: "ACTIVE" } });
   if (active) await prisma.districtGrant.update({ where: { id: active.id }, data: { scopes } });

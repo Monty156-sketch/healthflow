@@ -401,7 +401,7 @@ export type { Granted };
 
 // ------------------------------------------------------------- the district's own details and directory
 
-/** The details the district registered with. Read only: a change goes through PS Tech. */
+/** The details the district registered with. Read only: a change goes through Prima Stack Solutions. */
 districtRouter.get("/profile", async (req, res) => {
   const d = await prisma.district.findUnique({ where: { id: req.district!.districtId } });
   if (!d) return res.status(404).json({ error: "not_found" });

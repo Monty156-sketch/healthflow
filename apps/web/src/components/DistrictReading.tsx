@@ -15,7 +15,7 @@ export function DistrictReading({ reading }: { reading: Reading }) {
       </p>
       {reading.suspended && reading.suspended.length > 0 && (
         <ul className="mt-1 list-disc pl-5">
-          {reading.suspended.map((s) => <li key={s.id}><strong className="font-medium text-[var(--foreground)]">{s.name}</strong> is suspended by PS Tech, so nothing from it is shown.{s.reason ? ` Reason: ${s.reason}.` : ""}</li>)}
+          {reading.suspended.map((s) => <li key={s.id}><strong className="font-medium text-[var(--foreground)]">{s.name}</strong> is suspended by Prima Stack Solutions, so nothing from it is shown.{s.reason ? ` Reason: ${s.reason}.` : ""}</li>)}
         </ul>
       )}
     </div>

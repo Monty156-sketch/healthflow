@@ -1,5 +1,5 @@
 // Plans, subscriptions, invoices and payments, for the two people who run
-// PS Tech. There is no delete anywhere: plans are retired, subscriptions are
+// Prima Stack Solutions. There is no delete anywhere: plans are retired, subscriptions are
 // cancelled, invoices are written off. Suspending a facility pauses changes
 // and never removes reading or export.
 import { Router } from "express";
@@ -224,7 +224,7 @@ billingConsole.post("/invoices/:id/email", async (req, res) => {
   if (!d) return res.status(404).json({ error: "not_found" });
   const admin = await prisma.userProfile.findFirst({ where: { facilityId: d.row.facilityId, role: "FACILITY_ADMIN", active: true }, select: { userEmail: true } });
   if (!admin) return res.status(409).json({ error: "no_contact", message: "This facility has no administrator with an email address yet." });
-  const sent = await sendEmail({ to: admin.userEmail, subject: `Invoice ${d.row.invoiceNumber} from PS Tech`, text: `Invoice ${d.row.invoiceNumber} for ${d.row.facility.name}: GHS ${d.row.totalGhs.toFixed(2)}, due ${d.row.dueAt?.toISOString().slice(0, 10) ?? "on receipt"}.\n\nIt is also in HealthFlow under Billing, where you can download the PDF.` });
+  const sent = await sendEmail({ to: admin.userEmail, subject: `Invoice ${d.row.invoiceNumber} from Prima Stack Solutions`, text: `Invoice ${d.row.invoiceNumber} for ${d.row.facility.name}: GHS ${d.row.totalGhs.toFixed(2)}, due ${d.row.dueAt?.toISOString().slice(0, 10) ?? "on receipt"}.\n\nIt is also in HealthFlow under Billing, where you can download the PDF.` });
   await platformAudit(req, "invoice_emailed", `${liveUser(req).displayName} ${sent ? "emailed" : "tried to email"} invoice ${d.row.invoiceNumber}.`, { facilityId: d.row.facilityId, entityType: "Invoice", entityId: d.row.id });
   res.json({ emailed: sent });
 });

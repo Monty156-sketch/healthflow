@@ -142,7 +142,7 @@ facilityRegisterRouter.post("/", limiter, async (req, res) => {
   const units = body.facilityType === "HEALTH_CENTRE" ? ["OPD", "Maternity", "Public Health"] : [];
   const have = new Set(startDepartments.map((d) => d.trim().toLowerCase()));
   await seedChosen(facility.id, [...startDepartments, ...units.filter((u) => !have.has(u.toLowerCase()))], startCadres);
-  // The 30 day trial starts when PS Tech approves the registration, not now.
+  // The 30 day trial starts when Prima Stack Solutions approves the registration, not now.
   if (plan) await prisma.subscription.create({ data: { facilityId: facility.id, planId: plan.id, status: "TRIAL" } });
   await applyStandardSetup(facility.id, body.facilityType);
   const { notice } = await ensureStarterNotice(facility.id, facility.name);
@@ -154,10 +154,10 @@ facilityRegisterRouter.post("/", limiter, async (req, res) => {
     summary: `${body.adminName} registered ${facility.name} on the ${plan?.name ?? "no"} plan (${body.region}${district ? `, ${district.name}` : body.districtText ? `, district given as ${body.districtText}` : ""}) and became its administrator. Access code ${code.code} was issued.`,
   });
 
-  const notify = (process.env.ACCESS_REQUEST_NOTIFY ?? "muslimfroko05@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
+  const notify = (process.env.ACCESS_REQUEST_NOTIFY ?? "primastacksolutions@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
   await Promise.allSettled([
     ...notify.map((to) => sendEmail({ to, subject: `A facility needs approval: ${facility.name}`, text: `${facility.name}, ${body.region}${district ? `, ${district.name}` : body.districtText ? `, district: ${body.districtText}` : ""}\nAdministrator: ${body.adminName}, ${body.adminEmail}, ${body.adminPhone}\nPlan: ${plan?.name ?? "none chosen"}. Departments: ${startDepartments.length}. Cadres: ${startCadres.length}.\n\nIt is waiting for your approval. Nothing opens for them until you approve it: ${appUrl("/platform/registrations")}` })),
-    sendEmail({ to: body.adminEmail, subject: `${facility.name}: registration received`, text: `Dear ${body.adminName},\n\nWe have received the registration for ${facility.name}. PS Tech checks each new facility before it opens, and may telephone you on ${body.adminPhone}. You will get an email as soon as it is approved, and your 30 day trial starts then.\n\nYou can sign in at ${appUrl("/login")} with this email address to set up your authenticator app and see the status.\n\nPS Tech, Wa, Upper West Region, Ghana. 055 457 1800.` }),
+    sendEmail({ to: body.adminEmail, subject: `${facility.name}: registration received`, text: `Dear ${body.adminName},\n\nWe have received the registration for ${facility.name}. Prima Stack Solutions checks each new facility before it opens, and may telephone you on ${body.adminPhone}. You will get an email as soon as it is approved, and your 30 day trial starts then.\n\nYou can sign in at ${appUrl("/login")} with this email address to set up your authenticator app and see the status.\n\nPrima Stack Solutions, Wa, Upper West Region, Ghana. 055 457 1800.` }),
   ]);
   res.status(201).json({ facilityName: facility.name, code: code.code, joinUrl: appUrl(`/join/${code.code}`), signInUrl: appUrl("/login"), enrolmentToken: makeEnrolmentToken(created.id) });
 });

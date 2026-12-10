@@ -26,7 +26,7 @@ What we never hold: any diagnosis, symptom, condition or medical note. Sickness 
 
 Why: to run the facility's duty roster fairly and lawfully, and to keep the records an employer must keep.
 
-Who can see it: facility administrators and roster managers at ${facilityName}, your supervisors for operational purposes, and PS Tech (who provide HealthFlow) only when needed to give support. Every such access is recorded and visible to the facility.
+Who can see it: facility administrators and roster managers at ${facilityName}, your supervisors for operational purposes, and Prima Stack Solutions (who provide HealthFlow) only when needed to give support. Every such access is recorded and visible to the facility.
 
 How long we keep it: as set out in the facility's approved retention periods.
 
